@@ -1135,6 +1135,28 @@ export const SETTINGS_SEARCH_ITEMS = [
     searchTerms: [msg("simulator support xcode android studio sdk avd runtime")],
   },
   {
+    id: "agent-machine-access",
+    title: msg("Agent machine access"),
+    to: "/settings/devices",
+    scope: "project-defaults",
+    searchTerms: [
+      msg("lxd test machines virtual machines vm containers ssh agents create sandbox"),
+    ],
+  },
+  {
+    id: "machine-profiles",
+    title: msg("Machine profiles"),
+    to: "/settings/devices",
+    scope: "project-defaults",
+    searchTerms: [msg("lxd test machines vm container image ubuntu cpus memory disks lifetime")],
+  },
+  {
+    id: "machine-hosts",
+    title: msg("LXD servers"),
+    to: "/settings/devices",
+    searchTerms: [msg("test machines lxd ovn trust token connect disconnect untracked")],
+  },
+  {
     id: "browser-profiles",
     title: msg("Browser profiles"),
     to: "/settings/browser",

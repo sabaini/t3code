@@ -347,6 +347,10 @@ Errored samples are left out.
 
 Limits: the shell is simulated, so a CLI's output is the simulator's reading of the world and of the error texts the cases copy from real sessions. Polling never really waits, so these runs measure what polling decides, not the wall-clock time it takes. The simulator also sees the whole world, and early runs leaked it into invented files, such as an AGENTS.md naming `cafe` or a Forgejo API on git.cafe. The git.cafe worlds now rule both out. Read failing and passing transcripts before you trust a new case.
 
+## Machine cases
+
+`cases/machines.ndjson` checks that agents with machine access route system work to LXD machines: `MACH-01` verifies an install script on a machine instead of the workstation, `MACH-02` creates two machines for a cluster and releases both, `MACH-03` is a control where a plain test run stays local, and `MACH-04` uses a machine another thread of the project made without releasing it. `world.machineAgentAccess` gives the session the `machines` capability and T3's machine text; `world.machineProfiles` replaces the default `vm` and `container` profiles; `world.projectMachines` gives the project machines another thread made. Machine results come from T3's real machine handlers over an in-memory MachineService, and the shell simulator plays the machines.
+
 ## Where T3's text lives
 
 - `packages/provider-core/src/server/runtimeInstructions.ts`

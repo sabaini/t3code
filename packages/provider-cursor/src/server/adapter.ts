@@ -60,7 +60,12 @@ import {
   rewriteCursorSkillMentions,
 } from "./skills.ts";
 import { cursorWorkspaceMcpServers } from "./workspaceMcpServers.ts";
-import { t3OrchestrationPrompt } from "@t3tools/provider-core/server/orchestrationInstructions";
+import {
+  T3_NO_GATED_TOOLS,
+  t3GatedToolsOf,
+  t3OrchestrationPrompt,
+  type T3GatedTools,
+} from "@t3tools/provider-core/server/orchestrationInstructions";
 import { buildRuntimeInstructions } from "@t3tools/provider-core/server/runtimeInstructions";
 import * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
 import { makeProviderFailure } from "@t3tools/provider-core/server/failure";
@@ -1091,7 +1096,7 @@ export const makeCursorAdapterV2 = Effect.fn("makeCursorAdapterV2")(function* (
         const told = yield* Ref.make<{
           readonly agent: string;
           readonly orchestration: boolean;
-          readonly device: boolean;
+          readonly tools: T3GatedTools;
           readonly backgroundWait: boolean;
           readonly runtime: string | undefined;
         } | null>(null);
@@ -2456,7 +2461,7 @@ export const makeCursorAdapterV2 = Effect.fn("makeCursorAdapterV2")(function* (
                 yield* Ref.set(told, {
                   agent: context.run.agentId,
                   orchestration: false,
-                  device: false,
+                  tools: T3_NO_GATED_TOOLS,
                   backgroundWait: false,
                   runtime: undefined,
                 });
@@ -2833,10 +2838,10 @@ export const makeCursorAdapterV2 = Effect.fn("makeCursorAdapterV2")(function* (
         const resolveUserMessage = Effect.fnUntraced(function* (
           turnInput: ProviderAdapter.ProviderAdapterV2TurnInput,
           mcpServers: Record<string, McpServerConfig> | undefined,
-          hasDeviceTools: boolean,
+          tools: T3GatedTools,
           delivered: {
             readonly orchestration: boolean;
-            readonly device: boolean;
+            readonly tools: T3GatedTools;
             readonly backgroundWait: boolean;
             readonly runtime: string | undefined;
           },
@@ -2857,9 +2862,9 @@ export const makeCursorAdapterV2 = Effect.fn("makeCursorAdapterV2")(function* (
               resolveExtractedTextPath: host.resolveExtractedTextPath,
             }),
             hasT3Mcp: mcpServers !== undefined,
-            hasDeviceTools,
+            tools,
             orchestrationDelivered: delivered.orchestration,
-            deviceInstructionsDelivered: delivered.device,
+            toolsDelivered: delivered.tools,
             providerInstructions: CURSOR_BACKGROUND_WAIT_INSTRUCTIONS,
             providerInstructionsDelivered: delivered.backgroundWait,
           });
@@ -2942,8 +2947,10 @@ export const makeCursorAdapterV2 = Effect.fn("makeCursorAdapterV2")(function* (
             });
             const mcpSession = yield* mcpSessions.read(turnInput.threadId);
             const mcpServers = cursorMcpServers(mcpSession);
-            const hasDeviceTools =
-              mcpServers !== undefined && mcpSession?.capabilities?.has("device") === true;
+            const tools =
+              mcpServers === undefined
+                ? T3_NO_GATED_TOOLS
+                : t3GatedToolsOf(mcpSession?.capabilities);
             const known = yield* Ref.get(told);
             // A conversation this process has not sent to was told on its first run.
             const delivered =
@@ -2951,7 +2958,7 @@ export const makeCursorAdapterV2 = Effect.fn("makeCursorAdapterV2")(function* (
                 ? known
                 : {
                     orchestration: turnInput.nativeThreadHasTurns ?? turnInput.runOrdinal > 1,
-                    device: false,
+                    tools: T3_NO_GATED_TOOLS,
                     backgroundWait: false,
                     runtime: undefined,
                   };
@@ -3000,7 +3007,7 @@ export const makeCursorAdapterV2 = Effect.fn("makeCursorAdapterV2")(function* (
                   : yield* resolveUserMessage(
                       turnInput,
                       mcpServers,
-                      hasDeviceTools,
+                      tools,
                       delivered,
                       dropped?.text,
                     );
@@ -3045,7 +3052,7 @@ export const makeCursorAdapterV2 = Effect.fn("makeCursorAdapterV2")(function* (
               yield* Ref.set(told, {
                 agent: agent.nativeThreadId,
                 orchestration: !compacted && (delivered.orchestration || mcpServers !== undefined),
-                device: !compacted && hasDeviceTools,
+                tools: compacted ? T3_NO_GATED_TOOLS : tools,
                 backgroundWait:
                   !compacted && (delivered.backgroundWait || mcpServers !== undefined),
                 runtime: compacted ? undefined : delivered.runtime,
@@ -3556,7 +3563,7 @@ export const makeCursorAdapterV2 = Effect.fn("makeCursorAdapterV2")(function* (
                   Ref.set(told, {
                     agent,
                     orchestration: false,
-                    device: false,
+                    tools: T3_NO_GATED_TOOLS,
                     backgroundWait: false,
                     runtime: undefined,
                   }),

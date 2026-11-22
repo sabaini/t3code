@@ -6,6 +6,10 @@ import * as AssetSigner from "./assets/AssetSigner.ts";
 import * as WorkspacePreviewRevisions from "./assets/WorkspacePreviewRevisions.ts";
 import * as DatabaseStorage from "./persistence/DatabaseStorage.ts";
 import * as StorageCleanup from "./storageCleanup.ts";
+import * as MachineHosts from "@t3tools/machines/MachineHosts";
+import * as MachineLeaseStore from "@t3tools/machines/MachineLeaseStore";
+import * as MachineService from "@t3tools/machines/MachineService";
+import * as ServerMachinePlatform from "./machines/ServerMachinePlatform.ts";
 import * as PullRequestSyncReactor from "./orchestration-v2/PullRequestSyncReactor.ts";
 import * as PullRequestWatchReactor from "./orchestration-v2/PullRequestWatchReactor.ts";
 import * as DelegatedTaskQuestionReactor from "./orchestration-v2/DelegatedTaskQuestionReactor.ts";
@@ -714,12 +718,25 @@ const layerServerRestart = Layer.effect(
   }),
 );
 
+const layerMachines = Layer.effectDiscard(
+  Effect.gen(function* () {
+    const machines = yield* MachineService.MachineService;
+    yield* ServerActivation.forkParked(machines.run);
+  }),
+).pipe(
+  Layer.provideMerge(MachineService.layer),
+  Layer.provideMerge(MachineHosts.layer),
+  Layer.provide(Layer.mergeAll(MachineLeaseStore.layer, ServerMachinePlatform.layer)),
+  Layer.provide(ProcessRunner.layer),
+);
+
 const layerRuntimeCoreDependenciesBase = Layer.mergeAll(
   AgentAwarenessRelay.layer,
   HeldHooksWaker.layer,
   layerThreadSettlementWorker,
   layerIdleCompactionWorker,
   StorageCleanup.layer.pipe(Layer.provide(ProjectionStoreV2.layer)),
+  layerMachines,
   DatabaseStorage.layer.pipe(
     Layer.provide(ProjectionMaintenance.layer),
     Layer.provide(layerServerRestart),
