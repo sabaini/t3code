@@ -94,7 +94,7 @@ function AgentMachineAccessSetting() {
       resetAction={
         settings.enableAgentMachineAccess !== DEFAULT_SERVER_SETTINGS.enableAgentMachineAccess ? (
           <SettingResetButton
-            label="default machine access"
+            ariaLabel="Reset agent machine access to default"
             onClick={() =>
               updateSettings({
                 enableAgentMachineAccess: DEFAULT_SERVER_SETTINGS.enableAgentMachineAccess,
