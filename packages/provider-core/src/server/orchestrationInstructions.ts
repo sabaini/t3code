@@ -19,7 +19,7 @@ Ordinary coding tasks need no T3 tools.
   `- \`t3_thread_launch\` and \`create_threads\` make new top-level threads, only when the user asks for a new thread. "Subagent", "delegate", and "parallel" never mean one. Worktree thread: set \`workspaceStrategy\`. Honor a requested base. Otherwise independent work uses the default branch as \`remote/branch\` with \`startFromOrigin:true\`; with no remote, use the local default. Required unpublished commits and dependent work use their local base. Shell worktrees don't bind it, and no checkout setup in its prompt. No \`workspaceStrategy\`: project root, not your worktree.
 - Given a thread id, \`t3_thread_read\` it before you answer about it. Asked to settle a thread, this one too: \`t3_thread_organize\`.
 - Another machine: \`t3_environment_links\` lists linked ones. Pass its \`environmentId\` and that machine's \`threadId\` to T3 tools. Continuing this thread there: \`t3_thread_handoff\`, not a delegate.
-- Unlinked ("delegate this to my vps"): \`t3_environment_link\` with a \`hint\` from the user's words, never a pairing code in chat. No link tools: say to enable Settings → Labs → Linked environments.
+- Unlinked ("delegate this to my vps"): \`t3_environment_link\` with a \`hint\` from the user's words, never a pairing code in chat.
 - In your reply, mention a thread by its \`link\`, verbatim, never a plain title or bare id.
 - A login, token, PIN, pairing code or sudo password only the user can give: call \`request_secret\`, not a chat ask or a handoff. Not for access you have. Sudo: if \`sudo -n <cmd>\` needs a password, use \`delivery: "file"\` and run \`sudo -S -p '' <cmd> < "$file"\`; the password takes stdin, so give other input as a file argument. Asked only to schedule: \`schedule_task\` without running its prompt.
 - Adding or changing an MCP server for T3 Code's agents: \`t3_mcp_server_update\`, never settings.json.
@@ -69,12 +69,14 @@ This project lets you create disposable LXD virtual machines and containers with
 /** MCP capabilities whose guidance only sessions holding them get. */
 export interface T3GatedTools {
   readonly device: boolean;
+  readonly browser: boolean;
   readonly machines: boolean;
 }
 
-export const T3_NO_GATED_TOOLS: T3GatedTools = { device: false, machines: false };
+export const T3_NO_GATED_TOOLS: T3GatedTools = { browser: false, device: false, machines: false };
 
 export const t3GatedToolsOf = (capabilities: ReadonlySet<string> | undefined): T3GatedTools => ({
+  browser: capabilities?.has("preview") === true,
   device: capabilities?.has("device") === true,
   machines: capabilities?.has("machines") === true,
 });
@@ -83,9 +85,13 @@ export const t3GatedToolsOf = (capabilities: ReadonlySet<string> | undefined): T
 export const t3GatedToolInstructions = (
   tools: T3GatedTools,
   delivered: T3GatedTools = T3_NO_GATED_TOOLS,
-  device = T3_CODE_DEVICE_TOOL_INSTRUCTIONS,
+  {
+    device = T3_CODE_DEVICE_TOOL_INSTRUCTIONS,
+    browser = T3_CODE_BROWSER_TOOL_INSTRUCTIONS.trim(),
+  } = {},
 ): string =>
   [
+    tools.browser && !delivered.browser ? browser : "",
     tools.device && !delivered.device ? device : "",
     tools.machines && !delivered.machines ? T3_CODE_MACHINE_TOOL_INSTRUCTIONS : "",
   ]
@@ -125,6 +131,7 @@ export function t3AcpPromptWithInstructions(input: {
   if (
     input.previousState?.interactionMode === input.state.interactionMode &&
     input.previousState.hasT3Mcp === input.state.hasT3Mcp &&
+    input.previousState.tools.browser === input.state.tools.browser &&
     input.previousState.tools.device === input.state.tools.device &&
     input.previousState.tools.machines === input.state.tools.machines &&
     input.previousState.toolExposure === input.state.toolExposure
@@ -137,8 +144,7 @@ export function t3AcpPromptWithInstructions(input: {
       : T3_CODE_ACP_DEFAULT_MODE_INSTRUCTIONS,
     ...(input.state.hasT3Mcp
       ? [
-          T3_CODE_BROWSER_TOOL_INSTRUCTIONS.trim(),
-          ...(input.state.tools.device || input.state.tools.machines
+          ...(input.state.tools.browser || input.state.tools.device || input.state.tools.machines
             ? [t3GatedToolInstructions(input.state.tools)]
             : []),
           T3_CODE_ORCHESTRATION_INSTRUCTIONS.trim(),

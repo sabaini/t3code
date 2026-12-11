@@ -3,9 +3,14 @@ import {
   fitImageAttachmentSize,
   IMAGE_ATTACHMENT_MAX_EDGE,
 } from "@t3tools/client-runtime/image-attachment-size";
+import {
+  IMAGE_DIMENSIONS_HEADER_BYTES,
+  readImageDimensions,
+} from "@t3tools/shared/imageDimensions";
 import { msg } from "gt-react";
 
 import { m } from "../i18n/messages";
+import { loadHeicDecoder } from "./heicDecoder";
 import {
   createCanvas,
   type EncodeCanvas,
@@ -25,6 +30,8 @@ import type {
 } from "./imageCompression.worker";
 
 const MAX_DIMENSION = IMAGE_ATTACHMENT_MAX_EDGE;
+/** Attachment contracts cap names at 255 characters. */
+const MAX_ATTACHMENT_NAME_LENGTH = 255;
 export const MAX_STASH_IMAGE_DATA_URL_CHARS = 1_300_000;
 /** Bound source decoding: enormous ImageBitmaps can OOM the tab before resizing. */
 export const MAX_COMPRESSIBLE_SOURCE_BYTES = 50 * 1024 * 1024;
@@ -205,8 +212,12 @@ export function dataUrlToFile(dataUrl: string, name: string, mimeType: string): 
 function fileNameForMimeType(name: string, mimeType: string): string {
   const extension = mimeType === "image/webp" ? ".webp" : ".jpg";
   const dotIndex = name.lastIndexOf(".");
-  const base = dotIndex > 0 ? name.slice(0, dotIndex) : name;
-  return `${base}${extension}`;
+  const base = (dotIndex > 0 ? name.slice(0, dotIndex) : name).slice(
+    0,
+    MAX_ATTACHMENT_NAME_LENGTH - extension.length,
+  );
+  // Don't leave half of a surrogate pair where the name was cut.
+  return `${/[\uD800-\uDBFF]$/.test(base) ? base.slice(0, -1) : base}${extension}`;
 }
 
 function canRecompress(): boolean {
@@ -504,17 +515,32 @@ async function fitImageFileToMaxEdge(
   }
 }
 
+async function isDecodableImage(file: File): Promise<boolean> {
+  try {
+    const header = new Uint8Array(await file.slice(0, IMAGE_DIMENSIONS_HEADER_BYTES).arrayBuffer());
+    if (readImageDimensions(header) || typeof createImageBitmap !== "function") return true;
+    // Metadata can push a valid JPEG's dimensions past the header window, so decode before rejecting.
+    (await createImageBitmap(file)).close();
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 export async function compressImageToByteLimit(
   file: File,
   maxBytes: number,
   options?: { preferredMimeType?: "image/jpeg"; sourceSizeBytes?: number },
 ): Promise<CompressImageFileResult> {
+  if (file.size === 0) return { ok: false, reason: "unreadable" };
   const fitted = await fitImageFileToMaxEdge(file);
   if (fitted && fitted.file.size <= maxBytes) {
     return { ok: true, file: fitted.file, recompressed: true, imageSize: fitted.imageSize };
   }
   if (!fitted && file.size <= maxBytes) {
-    return { ok: true, file, recompressed: false };
+    return (await isDecodableImage(file))
+      ? { ok: true, file, recompressed: false }
+      : { ok: false, reason: "unreadable" };
   }
   if ((options?.sourceSizeBytes ?? file.size) > MAX_COMPRESSIBLE_SOURCE_BYTES) {
     return { ok: false, reason: "too-large" };
@@ -595,7 +621,7 @@ async function convertHeicImage(
         : undefined;
     const decodedNatively = bitmap !== undefined;
     if (!bitmap) {
-      const { heicTo } = await import("heic-to/csp");
+      const { heicTo } = await loadHeicDecoder();
       bitmap = await heicTo({ blob: file, type: "bitmap" });
     }
     const imageSize = fitImageAttachmentSize(bitmap) ?? {

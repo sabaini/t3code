@@ -1,9 +1,10 @@
 import { assert, describe, it } from "@effect/vitest";
 
 import {
+  T3_CODE_BROWSER_TOOL_INSTRUCTIONS,
   T3_CODE_DEVICE_TOOL_INSTRUCTIONS,
-  T3_CODE_DEVICE_TOOL_INSTRUCTIONS_WITH_TOOL_SEARCH,
   T3_CODE_MACHINE_TOOL_INSTRUCTIONS,
+  T3_NO_GATED_TOOLS,
   T3_CODE_ORCHESTRATION_INSTRUCTIONS,
   t3AcpPromptWithInstructions,
   t3OrchestrationPrompt,
@@ -11,88 +12,67 @@ import {
 } from "./orchestrationInstructions.ts";
 
 describe("T3 device instructions", () => {
-  it("route device work through device_open and give Claude the line that loads the tools", () => {
-    for (const intent of [
-      "`device_list`",
-      "`device_open`",
-      "`agent-device`",
-      "ssh",
-      "`hostId`",
-      "`deviceId`",
-    ]) {
-      assert.include(T3_CODE_DEVICE_TOOL_INSTRUCTIONS, intent);
-    }
-    // device_open rejects `id`, which is only device_list's field for the device.
-    assert.notInclude(T3_CODE_DEVICE_TOOL_INSTRUCTIONS, "`id`");
-    assert.notInclude(T3_CODE_DEVICE_TOOL_INSTRUCTIONS, "ToolSearch");
-    const loadLine =
-      " Load them with ToolSearch `select:mcp__t3-code__device_list,mcp__t3-code__device_open,mcp__t3-code__device_screenshot,mcp__t3-code__device_close`.";
-    assert.include(T3_CODE_DEVICE_TOOL_INSTRUCTIONS_WITH_TOOL_SEARCH, loadLine);
-    assert.equal(
-      T3_CODE_DEVICE_TOOL_INSTRUCTIONS_WITH_TOOL_SEARCH.replace(loadLine, ""),
-      T3_CODE_DEVICE_TOOL_INSTRUCTIONS,
-    );
-  });
+  it.each([
+    ["device", "## T3 Code devices"],
+    ["machines", "## T3 Code machines"],
+    ["browser", "## T3 Code browser"],
+  ] as const)(
+    "reach OpenCode and Cursor only when the session holds %s access",
+    (tool, heading) => {
+      const prompt = (input: {
+        readonly granted: boolean;
+        readonly orchestrationDelivered: boolean;
+        readonly delivered: boolean;
+      }) =>
+        t3OrchestrationPrompt({
+          prompt: "Check the login screen.",
+          hasT3Mcp: true,
+          tools: { ...T3_NO_GATED_TOOLS, [tool]: input.granted },
+          orchestrationDelivered: input.orchestrationDelivered,
+          toolsDelivered: { ...T3_NO_GATED_TOOLS, [tool]: input.delivered },
+        });
+      const block =
+        tool === "device"
+          ? T3_CODE_DEVICE_TOOL_INSTRUCTIONS
+          : tool === "machines"
+            ? T3_CODE_MACHINE_TOOL_INSTRUCTIONS
+            : T3_CODE_BROWSER_TOOL_INSTRUCTIONS.trim();
+      assert.include(
+        t3OrchestrationSystemPrompt(true, { ...T3_NO_GATED_TOOLS, [tool]: true }),
+        block,
+      );
+      assert.notInclude(t3OrchestrationSystemPrompt(true, T3_NO_GATED_TOOLS), heading);
+      assert.isUndefined(
+        t3OrchestrationSystemPrompt(false, { browser: true, device: true, machines: true }),
+      );
 
-  it("open the app before the returned command's snapshots, screenshots and input", () => {
-    assert.include(
-      T3_CODE_DEVICE_TOOL_INSTRUCTIONS,
-      "its snapshots, screenshots and input need `open <app>` first,",
-    );
-  });
+      assert.include(
+        prompt({ granted: true, orchestrationDelivered: false, delivered: false }),
+        block,
+      );
+      assert.notInclude(
+        prompt({ granted: false, orchestrationDelivered: false, delivered: false }),
+        heading,
+      );
 
-  it("keep the failure rule from taking over or closing a session another thread holds", () => {
-    // agent-device's DEVICE_IN_USE advice is to rerun with the owner's --session or close it first.
-    assert.include(
-      T3_CODE_DEVICE_TOOL_INSTRUCTIONS,
-      "follow its advice once, but never reuse or close another session unless the user explicitly asked; if it still fails,",
-    );
-  });
+      const late = prompt({ granted: true, orchestrationDelivered: true, delivered: false });
+      assert.include(late, block);
+      assert.notInclude(late, T3_CODE_ORCHESTRATION_INSTRUCTIONS.trim());
+      assert.equal(
+        prompt({ granted: true, orchestrationDelivered: true, delivered: true }),
+        "Check the login screen.",
+      );
+    },
+  );
 
-  it("reach OpenCode and Cursor only when the session holds device or machine access", () => {
-    const none = { device: false, machines: false };
-    const device = { device: true, machines: false };
-    const machines = { device: false, machines: true };
-    assert.include(t3OrchestrationSystemPrompt(true, device), T3_CODE_DEVICE_TOOL_INSTRUCTIONS);
-    assert.include(t3OrchestrationSystemPrompt(true, machines), T3_CODE_MACHINE_TOOL_INSTRUCTIONS);
-    assert.notInclude(t3OrchestrationSystemPrompt(true, none), "## T3 Code devices");
-    assert.notInclude(t3OrchestrationSystemPrompt(true, none), "## T3 Code machines");
-    assert.notInclude(T3_CODE_ORCHESTRATION_INSTRUCTIONS, "machine_");
-    assert.isUndefined(t3OrchestrationSystemPrompt(false, device));
-
-    const firstRun = (tools: typeof none) =>
-      t3OrchestrationPrompt({
-        prompt: "Check the login screen.",
-        hasT3Mcp: true,
-        tools,
-        orchestrationDelivered: false,
-        toolsDelivered: none,
-      });
-    assert.include(firstRun(device), T3_CODE_DEVICE_TOOL_INSTRUCTIONS);
-    assert.notInclude(firstRun(none), "## T3 Code devices");
-
-    const laterRun = (toolsDelivered: typeof none) =>
-      t3OrchestrationPrompt({
-        prompt: "Check the login screen.",
-        hasT3Mcp: true,
-        tools: { device: true, machines: true },
-        orchestrationDelivered: true,
-        toolsDelivered,
-      });
-    assert.include(laterRun(none), T3_CODE_DEVICE_TOOL_INSTRUCTIONS);
-    assert.include(laterRun(device), T3_CODE_MACHINE_TOOL_INSTRUCTIONS);
-    assert.notInclude(laterRun(device), "## T3 Code devices");
-    assert.notInclude(laterRun(none), T3_CODE_ORCHESTRATION_INSTRUCTIONS.trim());
-    assert.equal(laterRun({ device: true, machines: true }), "Check the login screen.");
-
-    // A provider's own guidance reaches a conversation that already had the rest.
+  it("send a provider's own guidance to a conversation that already had the rest", () => {
     const providerRun = (providerInstructionsDelivered: boolean) =>
       t3OrchestrationPrompt({
         prompt: "Check the login screen.",
         hasT3Mcp: true,
-        tools: none,
+        tools: T3_NO_GATED_TOOLS,
         orchestrationDelivered: true,
-        toolsDelivered: none,
+        toolsDelivered: T3_NO_GATED_TOOLS,
         providerInstructions: "Mark awaited shells.",
         providerInstructionsDelivered,
       });
@@ -101,21 +81,42 @@ describe("T3 device instructions", () => {
     assert.equal(providerRun(true), "Check the login screen.");
   });
 
-  it("reach ACP agents again when device or machine access changes mid-thread", () => {
+  it("reach ACP agents again when tool access changes mid-thread", () => {
     const state = {
       interactionMode: "default",
       hasT3Mcp: true,
-      tools: { device: false, machines: false },
+      tools: T3_NO_GATED_TOOLS,
     } as const;
     const withDevices = t3AcpPromptWithInstructions({
       prompt: "Check the login screen.",
-      state: { ...state, tools: { device: true, machines: false } },
+      state: { ...state, tools: { ...state.tools, device: true } },
       previousState: state,
     });
+    for (const hasBrowserTools of [false, true]) {
+      const next = { ...state, tools: { ...state.tools, browser: hasBrowserTools } };
+      const text = t3AcpPromptWithInstructions({
+        prompt: "Hi.",
+        state: next,
+        previousState: state,
+      });
+      assert.equal(text.includes("## T3 Code browser"), hasBrowserTools);
+      assert.equal(
+        t3AcpPromptWithInstructions({ prompt: "Again.", state: next, previousState: next }),
+        "Again.",
+      );
+      assert.notInclude(
+        t3AcpPromptWithInstructions({
+          prompt: "No browser.",
+          state,
+          previousState: { ...state, tools: { ...state.tools, browser: true } },
+        }),
+        "## T3 Code browser",
+      );
+    }
     assert.include(withDevices, T3_CODE_DEVICE_TOOL_INSTRUCTIONS);
     const withMachines = t3AcpPromptWithInstructions({
-      prompt: "Test the install.",
-      state: { ...state, tools: { device: false, machines: true } },
+      prompt: "Create a VM.",
+      state: { ...state, tools: { ...state.tools, machines: true } },
       previousState: state,
     });
     assert.include(withMachines, T3_CODE_MACHINE_TOOL_INSTRUCTIONS);

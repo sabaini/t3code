@@ -14,7 +14,6 @@ import {
 export const CODEX_ADDITIONAL_CONTEXT_VALUE_MAX_BYTES = 4_000;
 
 export interface T3CodeToolAvailability extends T3GatedTools {
-  readonly browser: boolean;
   readonly nativeSubagents?: boolean;
 }
 
@@ -22,14 +21,8 @@ const normalizeAvailability = (
   availability: boolean | T3CodeToolAvailability,
 ): T3CodeToolAvailability =>
   typeof availability === "boolean"
-    ? { browser: availability, ...T3_NO_GATED_TOOLS }
+    ? { ...T3_NO_GATED_TOOLS, browser: availability }
     : availability;
-
-/** Instructions for unavailable tools would steer the model away from its remaining automation. */
-const toolInstructions = (tools: T3CodeToolAvailability): string =>
-  [tools.browser ? T3_CODE_BROWSER_TOOL_INSTRUCTIONS : "", t3GatedToolInstructions(tools)]
-    .filter(Boolean)
-    .join("\n\n");
 
 export interface CodexRuntimeInfo {
   readonly agentFeedback?: AgentFeedbackMode;
@@ -44,7 +37,9 @@ export function buildCodexAdditionalContext(
   toolsAvailable: boolean | T3CodeToolAvailability = true,
 ): Record<string, V2TurnStartParams__AdditionalContextEntry> {
   const availability = normalizeAvailability(toolsAvailable);
-  const tools = toolInstructions(availability);
+  const tools = t3GatedToolInstructions(availability, undefined, {
+    browser: T3_CODE_BROWSER_TOOL_INSTRUCTIONS,
+  });
   // Split values to fit per-entry caps; number keys because Codex emits them in key order.
   return {
     ...Object.fromEntries(
