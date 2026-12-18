@@ -6333,6 +6333,26 @@
       }
     ]
   ],
+  "75da000e3faa7c74": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Usou máquinas de teste ", ["count"], " vez"],
+        "other": ["Usou máquinas de teste ", ["count"], " vezes"]
+      }
+    ]
+  ],
+  "b66f415012b611ce": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tentou usar máquinas de teste ", ["count"], " vez"],
+        "other": ["Tentou usar máquinas de teste ", ["count"], " vezes"]
+      }
+    ]
+  ],
   "44ffe89f0d8b4186": [
     [
       "count",
@@ -7884,6 +7904,27 @@
       }
     ]
   ],
+  "0ef44734fb0ecfac": "Criando",
+  "7395bafbdb2914b4": "Iniciando",
+  "0e062eb930a5d790": "Em execução",
+  "1f9a6e21236953c9": "Parada",
+  "43fa89b017b725d3": "Liberando",
+  "7d02e96cc6835445": "Falhou",
+  "9aeaf3a080f719f5": "Não está mais no servidor LXD",
+  "20921f213d16b5bf": "Servidor LXD não conectado",
+  "928f95201e0054c9": "VM",
+  "8db50f0f2e59eca4": "Contêiner",
+  "6a7e58d10cd70607": [
+    ["cpus", "plural", { "one": [["cpus"], " CPU"], "other": [["cpus"], " CPUs"] }]
+  ],
+  "dfcfb8254a3ca182": [["memoryGiB"], " GiB"],
+  "b6fd7830a717c1f1": [
+    ["disks", "plural", { "one": [["disks"], " disco"], "other": [["disks"], " discos"] }]
+  ],
+  "ff2836a460ad6e69": "Será excluída em breve",
+  "533adb747d586507": ["Excluída em ", ["minutes"], " min"],
+  "4142f5ded6ddf7ac": ["Excluída em ", ["hours"], " h"],
+  "3367659b6ad028c7": ["Excluída em ", ["days"], " d"],
   "a338ec1b5745c745": [["count"], "s"],
   "416268289fa2ef0f": [["count"], "min"],
   "87bf9917a9349f91": [["hours"], " h ", ["minutes"], " min"],
@@ -11581,6 +11622,20 @@
   "94085cbbb38a0351": "Alargar painel",
   "d80ba0b64baf79e6": "Estreitar painel",
   "8451b629b604f32b": [["width"], " pontos de largura"],
+  "6e14361dd681b133": ["Liberar ", ["name"], "?"],
+  "6f603b2168fa504b": "A máquina é excluída com seus discos, e tudo o que houver nela é perdido. Se um agente em qualquer thread deste projeto ainda a estiver usando, os comandos dele nela falharão.",
+  "6e7586f328fcf06f": "Liberar",
+  "002fa9aeaea0f947": ["Não foi possível liberar ", ["name"]],
+  "e0e454ea066773e1": "Ocorreu um erro inesperado.",
+  "3f36fdba0c8cbd4b": ["Liberar ", ["name"]],
+  "d9b51f90e7e88783": "Este projeto não tem máquinas.",
+  "09dae0f672b8c60a": [
+    ["count", "plural", { "=1": "Ver máquina", "other": ["Ver ", ["count"], " máquinas"] }]
+  ],
+  "f72aff2007fc2338": "Mostra as máquinas de teste deste projeto",
+  "be5e641b23e864a8": [
+    ["count", "plural", { "=1": "Uma máquina", "other": [["count"], " máquinas"] }]
+  ],
   "f5e7433b460e2114": "Projeto não adicionado",
   "3b89afbe41e33667": "Caminho da pasta",
   "d9d9a3d7a0cf8739": ["PR #", ["number"]],

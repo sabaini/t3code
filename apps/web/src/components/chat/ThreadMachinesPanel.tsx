@@ -17,6 +17,7 @@ import {
   squashAtomCommandFailure,
 } from "@t3tools/client-runtime/state/runtime";
 import { useNavigate } from "@tanstack/react-router";
+import { T, useGT, useMessages, Var } from "gt-react";
 import { CopyIcon, ServerIcon, Settings2Icon, SquareTerminalIcon, TrashIcon } from "lucide-react";
 import { useState } from "react";
 
@@ -68,6 +69,8 @@ export function ThreadMachinesPanel(props: {
   readonly threadId: ThreadId;
   readonly onRunShellCommand?: ((command: string) => void) | undefined;
 }) {
+  const gt = useGT();
+  const m = useMessages();
   const hasHosts = useEnvironmentSettings(props.environmentId, selectHasMachineHosts);
   const machinesQuery = useEnvironmentQuery(
     hasHosts
@@ -83,7 +86,7 @@ export function ThreadMachinesPanel(props: {
   const now = Date.parse(`${useNowMinute()}Z`);
   const { copyToClipboard } = useCopyToClipboard<string>({
     onCopy: (name) =>
-      toastManager.add({ type: "success", title: `Copied the ssh command for ${name}` }),
+      toastManager.add({ type: "success", title: gt`Copied the ssh command for ${{ name }}` }),
   });
   const [pendingRelease, setPendingRelease] = useState<MachineView | null>(null);
   const [releasing, setReleasing] = useState(false);
@@ -104,7 +107,7 @@ export function ThreadMachinesPanel(props: {
       toastManager.add(
         stackedThreadToast({
           type: "error",
-          title: `Could not release ${machine.name}`,
+          title: gt`Could not release ${{ name: machine.name }}`,
           description: error instanceof Error ? error.message : String(error),
         }),
       );
@@ -114,7 +117,7 @@ export function ThreadMachinesPanel(props: {
   return (
     <ThreadDetailsSection
       headingId="thread-details-machines-heading"
-      title="Machines"
+      title={gt`Machines`}
       actions={
         <Tooltip>
           <TooltipTrigger
@@ -123,7 +126,7 @@ export function ThreadMachinesPanel(props: {
                 size="icon-xs"
                 variant="ghost"
                 part="icon"
-                aria-label="Machine settings"
+                aria-label={gt`Machine settings`}
                 onClick={() =>
                   void navigate({
                     to: "/settings/devices",
@@ -138,7 +141,9 @@ export function ThreadMachinesPanel(props: {
               </ThreadDetailsControl>
             }
           />
-          <TooltipPopup>Machine settings</TooltipPopup>
+          <TooltipPopup>
+            <T>Machine settings</T>
+          </TooltipPopup>
         </Tooltip>
       }
     >
@@ -147,9 +152,9 @@ export function ThreadMachinesPanel(props: {
           // ssh starts a stopped machine, so it's as reachable as a running one.
           const reachable = machine.state === "ready" || machine.state === "stopped";
           const status = [
-            machineStateLabel(machine.state),
-            machineSpecLabel(machine),
-            machineDeletionLabel(machine.expiresAt, now),
+            machineStateLabel(machine.state, m),
+            machineSpecLabel(machine, m),
+            machineDeletionLabel(machine.expiresAt, now, m),
           ].join(" · ");
           return (
             <li
@@ -182,15 +187,15 @@ export function ThreadMachinesPanel(props: {
                   </p>
                   <p className="text-muted-foreground">{status}</p>
                   <p className="text-muted-foreground">
-                    {machine.image} on {machine.hostLabel}
+                    {gt`${{ image: machine.image }} on ${{ server: machine.hostLabel }}`}
                   </p>
                   <p className="text-muted-foreground">
                     {[machine.dnsName, ...machine.addresses].join(" · ")}
                   </p>
                   <p className="text-muted-foreground">
                     {machine.threadId === props.threadId
-                      ? "Made in this thread"
-                      : "Made in another thread of this project"}
+                      ? gt`Made in this thread`
+                      : gt`Made in another thread of this project`}
                   </p>
                   {machine.error ? <p className="text-destructive">{machine.error}</p> : null}
                 </TooltipPopup>
@@ -203,14 +208,16 @@ export function ThreadMachinesPanel(props: {
                         size="icon-xs"
                         variant="ghost"
                         part="icon"
-                        aria-label={`Open a terminal on ${machine.name}`}
+                        aria-label={gt`Open a terminal on ${{ name: machine.name }}`}
                         onClick={() => props.onRunShellCommand?.(machine.sshCommand)}
                       >
                         <SquareTerminalIcon className="size-3.5" />
                       </ThreadDetailsControl>
                     }
                   />
-                  <TooltipPopup>Open terminal</TooltipPopup>
+                  <TooltipPopup>
+                    <T>Open terminal</T>
+                  </TooltipPopup>
                 </Tooltip>
               ) : null}
               <Tooltip>
@@ -220,14 +227,16 @@ export function ThreadMachinesPanel(props: {
                       size="icon-xs"
                       variant="ghost"
                       part="icon"
-                      aria-label={`Copy the ssh command for ${machine.name}`}
+                      aria-label={gt`Copy the ssh command for ${{ name: machine.name }}`}
                       onClick={() => copyToClipboard(machine.sshCommand, machine.name)}
                     >
                       <CopyIcon className="size-3.5" />
                     </ThreadDetailsControl>
                   }
                 />
-                <TooltipPopup>Copy ssh command</TooltipPopup>
+                <TooltipPopup>
+                  <T>Copy ssh command</T>
+                </TooltipPopup>
               </Tooltip>
               <Tooltip>
                 <TooltipTrigger
@@ -236,7 +245,7 @@ export function ThreadMachinesPanel(props: {
                       size="icon-xs"
                       variant="ghost"
                       part="icon"
-                      aria-label={`Release ${machine.name}`}
+                      aria-label={gt`Release ${{ name: machine.name }}`}
                       disabled={!canRelease || releasing || machine.state === "releasing"}
                       onClick={() => setPendingRelease(machine)}
                     >
@@ -244,7 +253,9 @@ export function ThreadMachinesPanel(props: {
                     </ThreadDetailsControl>
                   }
                 />
-                <TooltipPopup>Release</TooltipPopup>
+                <TooltipPopup>
+                  <T context="verb, delete the machine">Release</T>
+                </TooltipPopup>
               </Tooltip>
             </li>
           );
@@ -258,10 +269,16 @@ export function ThreadMachinesPanel(props: {
       >
         <AlertDialogPopup>
           <AlertDialogHeader>
-            <AlertDialogTitle>Release {pendingRelease?.name}?</AlertDialogTitle>
+            <AlertDialogTitle>
+              <T>
+                Release <Var>{pendingRelease?.name}</Var>?
+              </T>
+            </AlertDialogTitle>
             <AlertDialogDescription>
-              The machine is deleted with its disks, and anything on it is lost. If an agent in any
-              of this project's threads is still using it, its commands there fail.
+              <T>
+                The machine is deleted with its disks, and anything on it is lost. If an agent in
+                any of this project's threads is still using it, its commands there fail.
+              </T>
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
@@ -269,7 +286,7 @@ export function ThreadMachinesPanel(props: {
               disabled={releasing}
               render={<Button variant="outline" disabled={releasing} />}
             >
-              Cancel
+              <T>Cancel</T>
             </AlertDialogClose>
             <Button
               variant="destructive"
@@ -278,7 +295,7 @@ export function ThreadMachinesPanel(props: {
                 if (pendingRelease) void runRelease(pendingRelease);
               }}
             >
-              {releasing ? "Releasing…" : "Release"}
+              {releasing ? gt`Releasing…` : gt({ context: "verb, delete the machine" })`Release`}
             </Button>
           </AlertDialogFooter>
         </AlertDialogPopup>

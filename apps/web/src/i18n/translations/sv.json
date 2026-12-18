@@ -1843,6 +1843,26 @@
       }
     ]
   ],
+  "75da000e3faa7c74": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Använde testmaskiner ", ["count"], " gång"],
+        "other": ["Använde testmaskiner ", ["count"], " gånger"]
+      }
+    ]
+  ],
+  "b66f415012b611ce": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Försökte använda testmaskiner ", ["count"], " gång"],
+        "other": ["Försökte använda testmaskiner ", ["count"], " gånger"]
+      }
+    ]
+  ],
   "44ffe89f0d8b4186": [
     [
       "count",
@@ -3372,6 +3392,27 @@
       }
     ]
   ],
+  "0ef44734fb0ecfac": "Skapas",
+  "7395bafbdb2914b4": "Startar",
+  "0e062eb930a5d790": "Körs",
+  "1f9a6e21236953c9": "Stoppad",
+  "43fa89b017b725d3": "Släpps",
+  "7d02e96cc6835445": "Misslyckades",
+  "9aeaf3a080f719f5": "Borta från sin LXD-server",
+  "20921f213d16b5bf": "LXD-servern är inte ansluten",
+  "928f95201e0054c9": "VM",
+  "8db50f0f2e59eca4": "Container",
+  "6a7e58d10cd70607": [
+    ["cpus", "plural", { "one": [["cpus"], " CPU"], "other": [["cpus"], " CPU:er"] }]
+  ],
+  "dfcfb8254a3ca182": [["memoryGiB"], " GiB"],
+  "b6fd7830a717c1f1": [
+    ["disks", "plural", { "one": [["disks"], " disk"], "other": [["disks"], " diskar"] }]
+  ],
+  "ff2836a460ad6e69": "Tas snart bort",
+  "533adb747d586507": ["Tas bort om ", ["minutes"], " min"],
+  "4142f5ded6ddf7ac": ["Tas bort om ", ["hours"], " h"],
+  "3367659b6ad028c7": ["Tas bort om ", ["days"], " d"],
   "a338ec1b5745c745": [["count"], " s"],
   "416268289fa2ef0f": [["count"], " min"],
   "87bf9917a9349f91": [["hours"], " h ", ["minutes"], " min"],
@@ -10784,6 +10825,19 @@
   "70821a606b7a7b4f": "Stoppa hela arbetsflödet",
   "14172f88d51d8511": "Misslyckad",
   "2a61b633ec5035a5": "Inga agenter än",
+  "8445f6ceb61f9ac1": ["Kopierade ssh-kommandot för ", ["name"]],
+  "002fa9aeaea0f947": ["Kunde inte släppa ", ["name"]],
+  "ca4c9a2f87404e30": "Maskiner",
+  "9715ff38209b54b2": "Maskininställningar",
+  "4fee15b70c8e4822": [["image"], " på ", ["server"]],
+  "59f06461f5c780b7": "Skapad i den här tråden",
+  "3732109d471d2991": "Skapad i en annan tråd i det här projektet",
+  "902826458b303688": ["Öppna en terminal på ", ["name"]],
+  "180d16a443a7a3b8": ["Kopiera ssh-kommandot för ", ["name"]],
+  "3f36fdba0c8cbd4b": ["Släpp ", ["name"]],
+  "4b8d0046f2d9fc80": "Släpper…",
+  "6e7586f328fcf06f": "Släpp",
+  "8ea2896e4af83455": "Maskininställningar",
   "46a1f59b084a6fbe": "Startar",
   "9d5919ee08628e3e": "Körs",
   "e5a415ec6e6134ad": "I kö",
@@ -11254,6 +11308,10 @@
   "8a26eab2f53bfc4e": "Sökväg",
   "dc60a55261658ce6": "Konfiguration",
   "23b8c1f7de1c0d65": "Öppna terminal",
+  "0c08b07ea94182bc": "Kopiera ssh-kommando",
+  "fca616ad9533c17e": "Släpp",
+  "a77b1a65b33887df": ["Släppa ", { "i": 1, "v": "v" }, "?"],
+  "26820762c493d989": "Maskinen tas bort med sina diskar, och allt på den går förlorat. Om en agent i någon av projektets trådar fortfarande använder den misslyckas dess kommandon där.",
   "d493907255bf9f03": "Arbeta lokalt",
   "ca5397d714dca11e": [["name"], ", zoombar bild"],
   "a94e7cc3467cdfec": "Klicka för att zooma in eller återgå till anpassad storlek. Nyp eller Ctrl+rulla för att zooma, rulla eller dra för att panorera. Använd Enter för att växla zoom, plus eller minus för att zooma och 0 för att anpassa.",
@@ -11349,6 +11407,7 @@
   "bc3eb65b3b8e1dd9": "Härkomst",
   "ae019410a77801db": "Agentuppgifter",
   "8adb8d5bf0dd8021": "Datorns belastning",
+  "941d243ae377ee02": "Maskiner",
   "65ffeb57c792abf4": "Härkomst och sidochattar",
   "be81ceabbb653b72": ["Redigerar ", ["label"]],
   "0f8f5455c3cd666f": ["Skapade ", ["label"]],
@@ -17671,6 +17730,22 @@
   "e23483a27292247a": "T3 Code startar om och börjar köra en server på den här datorn igen.",
   "ad4c0dc7cb149010": "Starta om och stäng av",
   "6cf55bab5d92fa90": "Starta om och aktivera",
+  "b1153650f27e2ea9": "Låt agenter i det här projektet skapa testmaskiner från dess maskinprofiler. Gäller nästa gång agentsessionen startar.",
+  "e407e5aec7747d42": "Låt agenter skapa testmaskiner från maskinprofilerna nedan. Av om inte ett projekt slår på det.",
+  "93cdbddbb9db3a2b": "Återställ agenternas maskinåtkomst till standard",
+  "5cc16e86ba072aee": "Agenternas maskinåtkomst",
+  "b173c9ef32e82aa7": "Vilka sorters maskiner agenter får skapa. Maskiner behåller det de skapades med.",
+  "5e76e83c3d46b362": "Lägg till maskinprofil",
+  "cb98236c65381545": "Typ",
+  "561eeda553e15009": "Virtuell maskin",
+  "2863ad0abfe88bcf": "Inga, eller 20, 20",
+  "fbd493d89e4d606b": "Maskiner körs på dina egna LXD-servrar, i ett projekt som T3 Code inte kan lämna. Varje miljö ansluter sina egna.",
+  "dab5ad3cd6721e9e": "Ingen LXD-server",
+  "63fcc7edc57af9e0": "Maskiner körs på dina egna LXD-servrar, i ett projekt som T3 Code inte kan lämna.",
+  "c5720bf6bd9fd9c2": "Kontrollera",
+  "c67d3539ef95f234": ["Kunde inte koppla från ", ["name"]],
+  "ba3ab537b1187c88": ["Ta bort T3 Codes certifikat på ", ["name"]],
+  "871366940394f9da": ["Servern svarade inte. Kör detta där: ", ["command"]],
   "46d479d1b152442f": [["server"], " sparades"],
   "d4a54e392cc7b9aa": [["server"], " lades till"],
   "f59c4eab59b5c8dd": "Lägg till en MCP-server",
@@ -20157,6 +20232,40 @@
   "9672487a555c8e95": "Rensning",
   "412ef0a0a8c7d228": "Slå på en rensningsregel för att använda detta.",
   "78b926809086135f": "Tar bort…",
+  "d4d2c6287695af13": "Ta bort maskin",
+  "45083be9b5ac873c": ["Anslöt ", ["name"]],
+  "a26685578d1154be": ["Anslut en LXD-server till ", ["environment"]],
+  "532b09ff327b814b": "Anslut en LXD-server",
+  "d21d94c6f48c265b": "Serverns eget namn",
+  "81ab1985fb4e191a": "Anslut",
+  "c940fd442d36f7a1": "Inga maskinprofiler.",
+  "c55ba0f22a8bd9be": "Agenter ber om en profil med namn, och maskiner namnges efter den: node-1, node-2.",
+  "76b4045aec9efe18": "Typ",
+  "14fea4e85661f774": "Virtuell maskin",
+  "2167f0b9014ecb42": "Container",
+  "4e2dd94fe8f30b2c": "Avbild",
+  "843ed70ae6d82ae9": "CPU:er",
+  "5e9fd2b8aad27958": "Minne (GiB)",
+  "70b307677aeae872": "Extra diskar (GiB)",
+  "1f5c7d032c15850f": "Ta bort efter (timmar)",
+  "a1ffd51a0ebec91e": "LXD-profiler",
+  "9bd6acbe645687eb": "Anslut server",
+  "9f90d63bcad3e2a7": "Hantera",
+  "563e58e9bcb6e055": "Anslut den valda miljön för att hantera dess LXD-servrar.",
+  "8165ff11f387c22a": "Inga LXD-servrar.",
+  "0291a215909c336f": "Inga nya maskiner förrän servern kör LXD 6.9 eller senare. Vid en snap-installation, kör snap refresh lxd --channel=6/stable där.",
+  "d5fc1a05b5569b26": ["Koppla från ", { "i": 1, "v": "v" }, "?"],
+  "bb23f0bf91439b69": "T3 Code glömmer den här servern och tar bort sitt certifikat där. Maskiner på den finns kvar och kan användas eller släppas igen när du ansluter samma server och projekt.",
+  "268d09349fff1e12": "Maskiner utan projekt",
+  "be801a1a188b4274": "Den här miljön skapade dem men har tappat bort deras projekt, till exempel efter att dess data återställts. De tas aldrig bort automatiskt.",
+  "aba29e77e52bca46": "Ta bort",
+  "5c46a49040e096a0": ["Ta bort ", { "i": 1, "v": "v" }, "?"],
+  "63484f49fad93d72": "Maskinen tas bort från sin LXD-server med sina diskar. Allt på den går förlorat.",
+  "bebb97920ad926eb": "Klistra in en förtroendetoken för ett projekt på servern. T3 Codes certifikat där når bara det projektet.",
+  "e0fc36f2e780c225": "Hur får jag en förtroendetoken?",
+  "ab76cc2d8212636a": "På en nyinstallerad Ubuntu-server installerar detta LXD och OVN, skapar projektet och skriver ut en token:",
+  "2c46eee1d957c6f4": "På en server med LXD 6.9 eller senare och OVN, kör detta med ditt OVN-uplinknätverk i stället för UPLINK och din lagringspool i stället för local:",
+  "22f31361f1c0a0ff": "Förtroendetoken",
   "13d078f8b571281a": "Ta bort nu",
   "658e08b27c9e0eeb": "Senaste körning",
   "4b2f52e1b5de48cb": "Uppdatera de valda miljöerna för att använda lagringsrensning, eller välj en dator som stöder det.",
@@ -21003,6 +21112,45 @@
     ["idleMinutes"],
     " inaktiva min"
   ],
+  "3b7027dc566b7968": "Namnge profilen med gemener, siffror och bindestreck, med en bokstav först.",
+  "68e7a7ce53b3ba24": ["Det finns redan en profil som heter ", ["name"], "."],
+  "ab93952c335aba39": "Använd en avbild från ubuntu: eller ubuntu-daily:, som ubuntu:24.04, eller aliaset för en avbild på LXD-servern.",
+  "b8b687e6823f7586": "Ange extra diskar som storlekar i GiB, som 20, 20.",
+  "960d418a0024177e": "Bara virtuella maskiner kan ha extra diskar.",
+  "968246dc590f255f": "Använd 1 till 128 CPU:er, 1 till 1024 GiB minne, högst 16 extra diskar och en livslängd på 1 till 720 timmar.",
+  "bf89f0a3c9bad3e8": [
+    [
+      "disks",
+      "plural",
+      { "one": [["disks"], " extra disk"], "other": [["disks"], " extra diskar"] }
+    ]
+  ],
+  "65f38ccaaf3a2f5e": ["tas bort efter ", ["hours"], " h"],
+  "e6056774c067ca97": [
+    [
+      "failing",
+      "plural",
+      {
+        "=1": "Behöver åtgärdas",
+        "one": [["failing"], " behöver åtgärdas"],
+        "other": [["failing"], " behöver åtgärdas"]
+      }
+    ]
+  ],
+  "1663035b1ae0744b": [
+    [
+      "untracked",
+      "plural",
+      {
+        "one": [["untracked"], " maskin utan projekt"],
+        "other": [["untracked"], " maskiner utan projekt"]
+      }
+    ]
+  ],
+  "fa3cfec0e54a66f5": "VM:ar och containrar",
+  "9362d83a916c6f01": "bara containrar, ingen /dev/kvm",
+  "18d8d2b05d3ddd85": "bara VM:ar",
+  "4da9f7c0636c97ce": "inga instanstyper",
   "d0e96f3fe761fab8": "Anpassad API-slutpunkt",
   "8666717172688da8": "Kontrollerar leverantörsstatus",
   "e855a298a345f695": "Väntar på att servern rapporterar detaljer om installation och autentisering.",
@@ -21012,6 +21160,12 @@
   "08edaeb8f59af541": ["Inte autentiserad · ", ["method"]],
   "95ed222ecd6d69b3": "Installerad · Inloggning inte kontrollerad",
   "969c6dfdfacd5f51": "Behöver åtgärdas",
+  "530199a3be4db92d": [["address"], " · projekt ", ["project"]],
+  "8f27382c710c59b9": "Inga nya maskiner förrän det här projektet håller dem åtskilda från resten av nätverket. Kör detta på servern, med ditt OVN-uplinknätverk i stället för UPLINK:",
+  "0a1c766f7d0e0cef": "Inga nya maskiner förrän det här projektet håller dem åtskilda från resten av nätverket. Kör detta på servern:",
+  "66e97c4ae088374e": "Kopplar från…",
+  "c692c133fd042255": "Koppla från",
+  "71a0325b1f894a27": ["Kunde inte ta bort ", ["name"]],
   "847d799e8022d258": "Leverantören är installerad, men servern kunde inte verifiera den helt.",
   "93195db6f63012c0": "Inte tillgänglig",
   "0beaafddbbdc15ea": "Leverantören klarade inte sina startkontroller.",
@@ -21248,6 +21402,11 @@
   "d619bbb1d51bb16b": "Använd enheter",
   "3b5beae9541e613b": "enhetshubb simulator emulator ios android installera starta version",
   "1b2f5a8deec6762f": "simulatorstöd xcode android studio sdk avd körmiljö",
+  "d64c6c4d9b8a84e6": "lxd testmaskiner virtuella maskiner vm containrar ssh agenter skapa sandlåda sandbox test machines",
+  "93173294025cbd83": "Maskinprofiler",
+  "1f7afdd6ab044faa": "lxd testmaskiner vm container avbild image ubuntu cpu:er minne diskar livslängd memory disks lifetime",
+  "b1f6336802164fd2": "LXD-servrar",
+  "6ac0ac3ce99a21c3": "testmaskiner lxd ovn förtroendetoken token anslut koppla från utan projekt test machines trust connect disconnect untracked",
   "57f4ae0cbcf14d19": "Webbläsarprofiler",
   "dde823a184dc8596": "Standardprofil för webbläsaren",
   "a271d28a9b70a68d": "förhandsvisning storlek bredd höjd enhet skrivbord mobil rotera",

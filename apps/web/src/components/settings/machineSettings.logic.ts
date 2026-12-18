@@ -6,8 +6,12 @@ import {
   MachineProfileName,
   type MachineType,
 } from "@t3tools/contracts";
+import { machineCpusLabel, machineTypeLabel } from "@t3tools/client-runtime/state/machines";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
+import { mSource, msg, part, plural } from "gt-react";
+
+import type { MessageResolver } from "../../i18n/messages";
 
 export interface MachineProfileDraft {
   readonly name: string;
@@ -57,27 +61,35 @@ const list = (value: string) =>
 export function parseMachineProfileDraft(
   draft: MachineProfileDraft,
   otherNames: ReadonlyArray<string>,
+  resolve: MessageResolver = mSource,
 ): { readonly profile: MachineProfile } | { readonly error: string } {
   const name = draft.name.trim();
   if (!isProfileName(name)) {
     return {
-      error: "Name the profile with lowercase letters, digits and hyphens, starting with a letter.",
+      error: resolve(
+        msg("Name the profile with lowercase letters, digits and hyphens, starting with a letter."),
+      ),
     };
   }
-  if (otherNames.includes(name)) return { error: `There's a profile called ${name} already.` };
+  if (otherNames.includes(name)) {
+    return { error: resolve(msg`There's a profile called ${{ name }} already.`) };
+  }
   const image = draft.image.trim();
   if (!isImage(image)) {
     return {
-      error:
-        "Use an image from ubuntu: or ubuntu-daily:, like ubuntu:24.04, or the alias of an image on the LXD server.",
+      error: resolve(
+        msg(
+          "Use an image from ubuntu: or ubuntu-daily:, like ubuntu:24.04, or the alias of an image on the LXD server.",
+        ),
+      ),
     };
   }
   const disks = list(draft.disks).map(Number);
   if (disks.some((size) => !Number.isInteger(size) || size < 1)) {
-    return { error: "List extra disks as sizes in GiB, like 20, 20." };
+    return { error: resolve(msg("List extra disks as sizes in GiB, like 20, 20.")) };
   }
   if (draft.type === "container" && disks.length > 0) {
-    return { error: "Only virtual machines can have extra disks." };
+    return { error: resolve(msg("Only virtual machines can have extra disks.")) };
   }
   const lxdProfiles = list(draft.lxdProfiles);
   const decoded = decodeProfile({
@@ -92,23 +104,39 @@ export function parseMachineProfileDraft(
   });
   return Option.match(decoded, {
     onNone: () => ({
-      error:
-        "Use 1 to 128 CPUs, 1 to 1024 GiB of memory, at most 16 extra disks, and a lifetime of 1 to 720 hours.",
+      error: resolve(
+        msg(
+          "Use 1 to 128 CPUs, 1 to 1024 GiB of memory, at most 16 extra disks, and a lifetime of 1 to 720 hours.",
+        ),
+      ),
     }),
     onSome: (profile) => ({ profile }),
   });
 }
 
 /** Like "VM · ubuntu:24.04 · 2 CPUs · 4 GiB · 2 disks · 24h". */
-export function machineProfileSummary(profile: MachineProfile): string {
+export function machineProfileSummary(
+  profile: MachineProfile,
+  resolve: MessageResolver = mSource,
+): string {
   const disks = profile.diskSizesGiB.length;
+  const hours = profile.lifetimeHours;
   return [
-    profile.type === "virtual-machine" ? "VM" : "Container",
+    machineTypeLabel(profile.type, resolve),
     profile.image,
-    `${profile.cpus} ${profile.cpus === 1 ? "CPU" : "CPUs"}`,
-    `${profile.memoryGiB} GiB`,
-    ...(disks === 0 ? [] : [`${disks} extra ${disks === 1 ? "disk" : "disks"}`]),
-    `deleted after ${profile.lifetimeHours}h`,
+    machineCpusLabel(profile.cpus, resolve),
+    resolve(msg`${{ memoryGiB: profile.memoryGiB }} GiB`),
+    ...(disks === 0
+      ? []
+      : [
+          resolve(
+            msg`${plural(
+              { disks },
+              { one: part`${{ disks }} extra disk`, other: part`${{ disks }} extra disks` },
+            )}`,
+          ),
+        ]),
+    resolve(msg`deleted after ${{ hours }}h`),
   ].join(" · ");
 }
 
@@ -137,33 +165,58 @@ export function machineHostNeedsAttention(inspection: MachineHostInspection | un
 }
 
 /** What an environment's summary line warns about, or null when its servers are fine. */
-export function machineHostsAttention(inspection: MachineHostsInspection): string | null {
+export function machineHostsAttention(
+  inspection: MachineHostsInspection,
+  resolve: MessageResolver = mSource,
+): string | null {
   const failing = inspection.hosts.filter(machineHostNeedsAttention).length;
   const untracked = inspection.untracked.length;
   const notes = [
-    ...(failing === 0 ? [] : [failing === 1 ? "Needs attention" : `${failing} need attention`]),
+    ...(failing === 0
+      ? []
+      : [
+          resolve(
+            msg`${plural(
+              { failing },
+              { "=1": "Needs attention", other: part`${{ failing }} need attention` },
+            )}`,
+          ),
+        ]),
     ...(untracked === 0
       ? []
-      : [`${untracked} ${untracked === 1 ? "machine" : "machines"} without a project`]),
+      : [
+          resolve(
+            msg`${plural(
+              { untracked },
+              {
+                one: part`${{ untracked }} machine without a project`,
+                other: part`${{ untracked }} machines without a project`,
+              },
+            )}`,
+          ),
+        ]),
   ];
   return notes.length === 0 ? null : notes.join(" · ");
 }
 
 /** Like "LXD 6.10 · VMs and containers". */
-export function machineHostSummary(status: {
-  readonly version: string;
-  readonly instanceTypes: ReadonlyArray<string>;
-}): string {
+export function machineHostSummary(
+  status: {
+    readonly version: string;
+    readonly instanceTypes: ReadonlyArray<string>;
+  },
+  resolve: MessageResolver = mSource,
+): string {
   const vms = status.instanceTypes.includes("virtual-machine");
   const containers = status.instanceTypes.includes("container");
   const kinds =
     vms && containers
-      ? "VMs and containers"
+      ? resolve(msg("VMs and containers"))
       : containers
-        ? "containers only, no /dev/kvm"
+        ? resolve(msg("containers only, no /dev/kvm"))
         : vms
-          ? "VMs only"
-          : "no instance types";
+          ? resolve(msg("VMs only"))
+          : resolve(msg("no instance types"));
   return `LXD ${status.version} · ${kinds}`;
 }
 

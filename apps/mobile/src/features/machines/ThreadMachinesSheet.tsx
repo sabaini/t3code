@@ -9,6 +9,7 @@ import {
 import { squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
 import type { EnvironmentId, MachineView, ProjectId } from "@t3tools/contracts";
 import * as Haptics from "expo-haptics";
+import { T, useGT, useMessages } from "gt-react-native";
 import { useState } from "react";
 import { Pressable, ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -26,6 +27,7 @@ type MachinesTarget = { readonly environmentId: EnvironmentId; readonly projectI
 
 export function ThreadMachinesSheet({ route }: StaticScreenProps<MachinesTarget>) {
   const navigation = useNavigation();
+  const gt = useGT();
   const insets = useSafeAreaInsets();
   const { environmentId, projectId } = route.params;
   const machines = useProjectMachines(environmentId, projectId);
@@ -38,10 +40,9 @@ export function ThreadMachinesSheet({ route }: StaticScreenProps<MachinesTarget>
   const confirmRelease = (machine: MachineView) => {
     void Haptics.selectionAsync();
     Dialog.confirm({
-      title: `Release ${machine.name}?`,
-      message:
-        "The machine is deleted with its disks, and anything on it is lost. If an agent in any of this project's threads is still using it, its commands there fail.",
-      confirmText: "Release",
+      title: gt`Release ${{ name: machine.name }}?`,
+      message: gt`The machine is deleted with its disks, and anything on it is lost. If an agent in any of this project's threads is still using it, its commands there fail.`,
+      confirmText: gt({ context: "verb, delete the machine" })`Release`,
       destructive: true,
       onConfirm: () => {
         void (async () => {
@@ -54,8 +55,8 @@ export function ThreadMachinesSheet({ route }: StaticScreenProps<MachinesTarget>
           if (result._tag === "Failure") {
             const error = squashAtomCommandFailure(result);
             Dialog.alert(
-              `Could not release ${machine.name}`,
-              error instanceof Error ? error.message : "An unexpected error occurred.",
+              gt`Could not release ${{ name: machine.name }}`,
+              error instanceof Error ? error.message : gt`An unexpected error occurred.`,
             );
           }
         })();
@@ -73,7 +74,7 @@ export function ThreadMachinesSheet({ route }: StaticScreenProps<MachinesTarget>
     >
       {machines.length === 0 ? (
         <Text className="pt-6 text-center text-sm text-foreground-muted">
-          This project has no machines.
+          <T>This project has no machines.</T>
         </Text>
       ) : (
         machines.map((machine) => (
@@ -91,7 +92,7 @@ export function ThreadMachinesSheet({ route }: StaticScreenProps<MachinesTarget>
   );
   return (
     <View collapsable={false} className="flex-1 bg-sheet">
-      <SheetHeader title="Machines" onClose={() => navigation.goBack()} />
+      <SheetHeader title={gt`Machines`} onClose={() => navigation.goBack()} />
       <ScreenContent>{content}</ScreenContent>
     </View>
   );
@@ -105,6 +106,8 @@ function MachineRow(props: {
   readonly onRelease: () => void;
 }) {
   const { machine } = props;
+  const gt = useGT();
+  const m = useMessages();
   return (
     <View className="flex-row items-center gap-3 border-b border-border py-3.5">
       <SymbolView
@@ -122,10 +125,12 @@ function MachineRow(props: {
               : "text-xs text-foreground-muted"
           }
         >
-          {props.releasing ? "Releasing" : machineStateLabel(machine.state)}
+          {props.releasing
+            ? machineStateLabel("releasing", m)
+            : machineStateLabel(machine.state, m)}
         </Text>
         <Text className="text-xs text-foreground-muted">
-          {machineSpecLabel(machine)} · {machineDeletionLabel(machine.expiresAt, props.now)}
+          {machineSpecLabel(machine, m)} · {machineDeletionLabel(machine.expiresAt, props.now, m)}
         </Text>
         {machine.error ? (
           <Text className="text-xs text-danger-foreground">{machine.error}</Text>
@@ -133,7 +138,7 @@ function MachineRow(props: {
       </View>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={`Release ${machine.name}`}
+        accessibilityLabel={gt`Release ${{ name: machine.name }}`}
         accessibilityState={{ disabled: !props.canRelease }}
         disabled={!props.canRelease}
         hitSlop={8}

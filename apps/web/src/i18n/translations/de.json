@@ -1853,6 +1853,26 @@
       }
     ]
   ],
+  "75da000e3faa7c74": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Testmaschinen ", ["count"], "-mal verwendet"],
+        "other": ["Testmaschinen ", ["count"], "-mal verwendet"]
+      }
+    ]
+  ],
+  "b66f415012b611ce": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Versucht, Testmaschinen ", ["count"], "-mal zu verwenden"],
+        "other": ["Versucht, Testmaschinen ", ["count"], "-mal zu verwenden"]
+      }
+    ]
+  ],
   "44ffe89f0d8b4186": [
     [
       "count",
@@ -3438,6 +3458,31 @@
       }
     ]
   ],
+  "0ef44734fb0ecfac": "Wird erstellt",
+  "7395bafbdb2914b4": "Wird gestartet",
+  "0e062eb930a5d790": "Läuft",
+  "1f9a6e21236953c9": "Gestoppt",
+  "43fa89b017b725d3": "Wird freigegeben",
+  "7d02e96cc6835445": "Fehlgeschlagen",
+  "9aeaf3a080f719f5": "Nicht mehr auf ihrem LXD-Server",
+  "20921f213d16b5bf": "LXD-Server nicht verbunden",
+  "928f95201e0054c9": "VM",
+  "8db50f0f2e59eca4": "Container",
+  "6a7e58d10cd70607": [
+    ["cpus", "plural", { "one": [["cpus"], " CPU"], "other": [["cpus"], " CPUs"] }]
+  ],
+  "dfcfb8254a3ca182": [["memoryGiB"], " GiB"],
+  "b6fd7830a717c1f1": [
+    [
+      "disks",
+      "plural",
+      { "one": [["disks"], " Datenträger"], "other": [["disks"], " Datenträger"] }
+    ]
+  ],
+  "ff2836a460ad6e69": "Wird bald gelöscht",
+  "533adb747d586507": ["Wird in ", ["minutes"], " Min. gelöscht"],
+  "4142f5ded6ddf7ac": ["Wird in ", ["hours"], " Std. gelöscht"],
+  "3367659b6ad028c7": ["Wird in ", ["days"], " Tagen gelöscht"],
   "a338ec1b5745c745": [["count"], " s"],
   "416268289fa2ef0f": [["count"], " Min."],
   "87bf9917a9349f91": [["hours"], " Std. ", ["minutes"], " Min."],
@@ -10958,6 +11003,19 @@
   "70821a606b7a7b4f": "Gesamten Workflow stoppen",
   "14172f88d51d8511": "Fehlgeschlagen",
   "2a61b633ec5035a5": "Noch keine Agenten",
+  "8445f6ceb61f9ac1": ["SSH-Befehl für ", ["name"], " kopiert"],
+  "002fa9aeaea0f947": [["name"], " konnte nicht freigegeben werden"],
+  "ca4c9a2f87404e30": "Maschinen",
+  "9715ff38209b54b2": "Maschineneinstellungen",
+  "4fee15b70c8e4822": [["image"], " auf ", ["server"]],
+  "59f06461f5c780b7": "In diesem Thread erstellt",
+  "3732109d471d2991": "In einem anderen Thread dieses Projekts erstellt",
+  "902826458b303688": ["Terminal auf ", ["name"], " öffnen"],
+  "180d16a443a7a3b8": ["SSH-Befehl für ", ["name"], " kopieren"],
+  "3f36fdba0c8cbd4b": [["name"], " freigeben"],
+  "4b8d0046f2d9fc80": "Wird freigegeben…",
+  "6e7586f328fcf06f": "Freigeben",
+  "8ea2896e4af83455": "Maschineneinstellungen",
   "46a1f59b084a6fbe": "Startet",
   "9d5919ee08628e3e": "Läuft",
   "e5a415ec6e6134ad": "Eingereiht",
@@ -11428,6 +11486,10 @@
   "8a26eab2f53bfc4e": "Pfad",
   "dc60a55261658ce6": "Setup",
   "23b8c1f7de1c0d65": "Terminal öffnen",
+  "0c08b07ea94182bc": "SSH-Befehl kopieren",
+  "fca616ad9533c17e": "Freigeben",
+  "a77b1a65b33887df": [{ "i": 1, "v": "v" }, " freigeben?"],
+  "26820762c493d989": "Die Maschine wird mit ihren Datenträgern gelöscht, und alles darauf geht verloren. Wenn ein Agent in einem der Threads dieses Projekts sie noch verwendet, schlagen seine Befehle dort fehl.",
   "d493907255bf9f03": "Lokal arbeiten",
   "ca5397d714dca11e": [["name"], ", zoombares Bild"],
   "a94e7cc3467cdfec": "Klicke zum Vergrößern oder zum Einpassen. Zum Zoomen zusammenziehen oder Ctrl+Scrollen, zum Verschieben scrollen oder ziehen. Enter schaltet den Zoom um, Plus oder Minus zoomt, 0 passt ein.",
@@ -11523,6 +11585,7 @@
   "bc3eb65b3b8e1dd9": "Abstammung",
   "ae019410a77801db": "Aufgaben des Agenten",
   "8adb8d5bf0dd8021": "Rechnerauslastung",
+  "941d243ae377ee02": "Maschinen",
   "65ffeb57c792abf4": "Herkunft und Nebenchats",
   "be81ceabbb653b72": ["Bearbeitet ", ["label"]],
   "0f8f5455c3cd666f": [["label"], " erstellt"],
@@ -17859,6 +17922,22 @@
   "e23483a27292247a": "T3 Code startet neu und führt wieder einen Server auf diesem Computer aus.",
   "ad4c0dc7cb149010": "Neu starten und ausschalten",
   "6cf55bab5d92fa90": "Neu starten und einschalten",
+  "b1153650f27e2ea9": "Agenten in diesem Projekt dürfen Testmaschinen aus seinen Maschinenprofilen erstellen. Gilt ab dem nächsten Start der Agentensitzung.",
+  "e407e5aec7747d42": "Agenten dürfen Testmaschinen aus den Maschinenprofilen unten erstellen. Aus, solange ein Projekt es nicht einschaltet.",
+  "93cdbddbb9db3a2b": "Maschinenzugriff der Agenten auf Standard zurücksetzen",
+  "5cc16e86ba072aee": "Maschinenzugriff der Agenten",
+  "b173c9ef32e82aa7": "Die Arten von Maschinen, die Agenten erstellen dürfen. Maschinen behalten, womit sie erstellt wurden.",
+  "5e76e83c3d46b362": "Maschinenprofil hinzufügen",
+  "cb98236c65381545": "Typ",
+  "561eeda553e15009": "Virtuelle Maschine",
+  "2863ad0abfe88bcf": "Keine, oder 20, 20",
+  "fbd493d89e4d606b": "Maschinen laufen auf deinen eigenen LXD-Servern, in einem Projekt, das T3 Code nicht verlassen kann. Jede Umgebung verbindet ihre eigenen.",
+  "dab5ad3cd6721e9e": "Kein LXD-Server",
+  "63fcc7edc57af9e0": "Maschinen laufen auf deinen eigenen LXD-Servern, in einem Projekt, das T3 Code nicht verlassen kann.",
+  "c5720bf6bd9fd9c2": "Prüfen",
+  "c67d3539ef95f234": [["name"], " konnte nicht getrennt werden"],
+  "ba3ab537b1187c88": ["Entferne das Zertifikat von T3 Code auf ", ["name"]],
+  "871366940394f9da": ["Der Server hat nicht geantwortet. Führe dort Folgendes aus: ", ["command"]],
   "46d479d1b152442f": [["server"], " gespeichert"],
   "d4a54e392cc7b9aa": [["server"], " hinzugefügt"],
   "f59c4eab59b5c8dd": "MCP-Server hinzufügen",
@@ -20340,6 +20419,40 @@
   "9672487a555c8e95": "Bereinigung",
   "412ef0a0a8c7d228": "Schalte eine Bereinigungsregel ein, um das zu nutzen.",
   "78b926809086135f": "Wird gelöscht…",
+  "d4d2c6287695af13": "Maschine löschen",
+  "45083be9b5ac873c": [["name"], " verbunden"],
+  "a26685578d1154be": ["LXD-Server mit ", ["environment"], " verbinden"],
+  "532b09ff327b814b": "LXD-Server verbinden",
+  "d21d94c6f48c265b": "Der eigene Name des Servers",
+  "81ab1985fb4e191a": "Verbinden",
+  "c940fd442d36f7a1": "Keine Maschinenprofile.",
+  "c55ba0f22a8bd9be": "Agenten fordern ein Profil über seinen Namen an, und Maschinen werden danach benannt: node-1, node-2.",
+  "76b4045aec9efe18": "Typ",
+  "14fea4e85661f774": "Virtuelle Maschine",
+  "2167f0b9014ecb42": "Container",
+  "4e2dd94fe8f30b2c": "Image",
+  "843ed70ae6d82ae9": "CPUs",
+  "5e9fd2b8aad27958": "Arbeitsspeicher (GiB)",
+  "70b307677aeae872": "Zusätzliche Datenträger (GiB)",
+  "1f5c7d032c15850f": "Löschen nach (Stunden)",
+  "a1ffd51a0ebec91e": "LXD-Profile",
+  "9bd6acbe645687eb": "Server verbinden",
+  "9f90d63bcad3e2a7": "Verwalten",
+  "563e58e9bcb6e055": "Verbinde die ausgewählte Umgebung, um ihre LXD-Server zu verwalten.",
+  "8165ff11f387c22a": "Keine LXD-Server.",
+  "0291a215909c336f": "Keine neuen Maschinen, bis auf dem Server LXD 6.9 oder neuer läuft. Bei einer Snap-Installation führe dort snap refresh lxd --channel=6/stable aus.",
+  "d5fc1a05b5569b26": [{ "i": 1, "v": "v" }, " trennen?"],
+  "bb23f0bf91439b69": "T3 Code vergisst diesen Server und entfernt dort sein Zertifikat. Maschinen darauf bleiben bestehen und können wieder verwendet oder freigegeben werden, sobald du denselben Server und dasselbe Projekt verbindest.",
+  "268d09349fff1e12": "Maschinen ohne Projekt",
+  "be801a1a188b4274": "Diese Umgebung hat sie erstellt, kennt ihre Projekte aber nicht mehr, zum Beispiel nachdem ihre Daten zurückgesetzt wurden. Sie werden nie automatisch gelöscht.",
+  "aba29e77e52bca46": "Löschen",
+  "5c46a49040e096a0": [{ "i": 1, "v": "v" }, " löschen?"],
+  "63484f49fad93d72": "Die Maschine wird mit ihren Datenträgern von ihrem LXD-Server gelöscht. Alles darauf geht verloren.",
+  "bebb97920ad926eb": "Füge ein Vertrauens-Token für ein Projekt auf dem Server ein. Das Zertifikat von T3 Code erreicht dort nur dieses Projekt.",
+  "e0fc36f2e780c225": "Wie bekomme ich ein Vertrauens-Token?",
+  "ab76cc2d8212636a": "Auf einem frischen Ubuntu-Server installiert dies LXD und OVN, legt das Projekt an und gibt ein Token aus:",
+  "2c46eee1d957c6f4": "Auf einem Server mit LXD 6.9 oder neuer und OVN führe Folgendes aus, mit deinem OVN-Uplink-Netzwerk anstelle von UPLINK und deinem Storage-Pool anstelle von local:",
+  "22f31361f1c0a0ff": "Vertrauens-Token",
   "13d078f8b571281a": "Jetzt löschen",
   "658e08b27c9e0eeb": "Letzte Ausführung",
   "4b2f52e1b5de48cb": "Aktualisiere die ausgewählten Umgebungen, um die Speicherbereinigung zu nutzen, oder wähle einen Rechner, der sie unterstützt.",
@@ -21195,6 +21308,48 @@
     ["idleMinutes"],
     " Min. Leerlauf"
   ],
+  "3b7027dc566b7968": "Benenne das Profil mit Kleinbuchstaben, Ziffern und Bindestrichen, beginnend mit einem Buchstaben.",
+  "68e7a7ce53b3ba24": ["Es gibt bereits ein Profil namens ", ["name"], "."],
+  "ab93952c335aba39": "Verwende ein Image aus ubuntu: oder ubuntu-daily:, etwa ubuntu:24.04, oder den Alias eines Images auf dem LXD-Server.",
+  "b8b687e6823f7586": "Gib zusätzliche Datenträger als Größen in GiB an, etwa 20, 20.",
+  "960d418a0024177e": "Nur virtuelle Maschinen können zusätzliche Datenträger haben.",
+  "968246dc590f255f": "Verwende 1 bis 128 CPUs, 1 bis 1024 GiB Arbeitsspeicher, höchstens 16 zusätzliche Datenträger und eine Lebensdauer von 1 bis 720 Stunden.",
+  "bf89f0a3c9bad3e8": [
+    [
+      "disks",
+      "plural",
+      {
+        "one": [["disks"], " zusätzlicher Datenträger"],
+        "other": [["disks"], " zusätzliche Datenträger"]
+      }
+    ]
+  ],
+  "65f38ccaaf3a2f5e": ["nach ", ["hours"], " Std. gelöscht"],
+  "e6056774c067ca97": [
+    [
+      "failing",
+      "plural",
+      {
+        "=1": "Braucht Aufmerksamkeit",
+        "one": [["failing"], " braucht Aufmerksamkeit"],
+        "other": [["failing"], " brauchen Aufmerksamkeit"]
+      }
+    ]
+  ],
+  "1663035b1ae0744b": [
+    [
+      "untracked",
+      "plural",
+      {
+        "one": [["untracked"], " Maschine ohne Projekt"],
+        "other": [["untracked"], " Maschinen ohne Projekt"]
+      }
+    ]
+  ],
+  "fa3cfec0e54a66f5": "VMs und Container",
+  "9362d83a916c6f01": "nur Container, kein /dev/kvm",
+  "18d8d2b05d3ddd85": "nur VMs",
+  "4da9f7c0636c97ce": "keine Instanztypen",
   "d0e96f3fe761fab8": "Eigener API-Endpunkt",
   "8666717172688da8": "Anbieterstatus wird geprüft",
   "e855a298a345f695": "Warte darauf, dass der Server Installations- und Authentifizierungsdetails meldet.",
@@ -21204,6 +21359,12 @@
   "08edaeb8f59af541": ["Nicht authentifiziert · ", ["method"]],
   "95ed222ecd6d69b3": "Installiert · Anmeldung nicht geprüft",
   "969c6dfdfacd5f51": "Erfordert Aufmerksamkeit",
+  "530199a3be4db92d": [["address"], " · Projekt ", ["project"]],
+  "8f27382c710c59b9": "Keine neuen Maschinen, bis dieses Projekt sie vom Rest des Netzwerks trennt. Führe dies auf dem Server aus, mit deinem OVN-Uplink-Netzwerk anstelle von UPLINK:",
+  "0a1c766f7d0e0cef": "Keine neuen Maschinen, bis dieses Projekt sie vom Rest des Netzwerks trennt. Führe dies auf dem Server aus:",
+  "66e97c4ae088374e": "Wird getrennt…",
+  "c692c133fd042255": "Trennen",
+  "71a0325b1f894a27": [["name"], " konnte nicht gelöscht werden"],
   "847d799e8022d258": "Der Anbieter ist installiert, aber der Server konnte ihn nicht vollständig verifizieren.",
   "93195db6f63012c0": "Nicht verfügbar",
   "0beaafddbbdc15ea": "Der Anbieter hat seine Startprüfungen nicht bestanden.",
@@ -21440,6 +21601,11 @@
   "d619bbb1d51bb16b": "Geräte nutzen",
   "3b5beae9541e613b": "geräte-hub simulator emulator ios android installieren starten version",
   "1b2f5a8deec6762f": "simulator unterstützung xcode android studio sdk avd laufzeit",
+  "d64c6c4d9b8a84e6": "lxd testmaschinen virtuelle maschinen vm container ssh agenten erstellen sandbox test machines",
+  "93173294025cbd83": "Maschinenprofile",
+  "1f7afdd6ab044faa": "lxd testmaschinen vm container image ubuntu cpus arbeitsspeicher datenträger lebensdauer memory disks lifetime",
+  "b1f6336802164fd2": "LXD-Server",
+  "6ac0ac3ce99a21c3": "testmaschinen lxd ovn vertrauens-token token verbinden trennen ohne projekt test machines trust connect disconnect untracked",
   "57f4ae0cbcf14d19": "Browser-Profile",
   "dde823a184dc8596": "Standard-Browserprofil",
   "a271d28a9b70a68d": "vorschau größe breite höhe gerät desktop mobil drehen",

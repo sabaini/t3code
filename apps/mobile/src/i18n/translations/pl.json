@@ -6755,6 +6755,30 @@
       }
     ]
   ],
+  "75da000e3faa7c74": [
+    [
+      "count",
+      "plural",
+      {
+        "few": ["Użyto maszyn testowych ", ["count"], " razy"],
+        "many": ["Użyto maszyn testowych ", ["count"], " razy"],
+        "one": ["Użyto maszyn testowych ", ["count"], " raz"],
+        "other": ["Użyto maszyn testowych ", ["count"], " razy"]
+      }
+    ]
+  ],
+  "b66f415012b611ce": [
+    [
+      "count",
+      "plural",
+      {
+        "few": ["Próbowano użyć maszyn testowych ", ["count"], " razy"],
+        "many": ["Próbowano użyć maszyn testowych ", ["count"], " razy"],
+        "one": ["Próbowano użyć maszyn testowych ", ["count"], " raz"],
+        "other": ["Próbowano użyć maszyn testowych ", ["count"], " razy"]
+      }
+    ]
+  ],
   "44ffe89f0d8b4186": [
     [
       "count",
@@ -8628,6 +8652,45 @@
       }
     ]
   ],
+  "0ef44734fb0ecfac": "Tworzenie",
+  "7395bafbdb2914b4": "Uruchamianie",
+  "0e062eb930a5d790": "Uruchomiona",
+  "1f9a6e21236953c9": "Zatrzymana",
+  "43fa89b017b725d3": "Zwalnianie",
+  "7d02e96cc6835445": "Błąd",
+  "9aeaf3a080f719f5": "Zniknęła z serwera LXD",
+  "20921f213d16b5bf": "Serwer LXD niepołączony",
+  "928f95201e0054c9": "VM",
+  "8db50f0f2e59eca4": "Kontener",
+  "6a7e58d10cd70607": [
+    [
+      "cpus",
+      "plural",
+      {
+        "few": [["cpus"], " CPU"],
+        "many": [["cpus"], " CPU"],
+        "one": [["cpus"], " CPU"],
+        "other": [["cpus"], " CPU"]
+      }
+    ]
+  ],
+  "dfcfb8254a3ca182": [["memoryGiB"], " GiB"],
+  "b6fd7830a717c1f1": [
+    [
+      "disks",
+      "plural",
+      {
+        "few": [["disks"], " dyski"],
+        "many": [["disks"], " dysków"],
+        "one": [["disks"], " dysk"],
+        "other": [["disks"], " dysków"]
+      }
+    ]
+  ],
+  "ff2836a460ad6e69": "Wkrótce zostanie usunięta",
+  "533adb747d586507": ["Usunięcie za ", ["minutes"], " min"],
+  "4142f5ded6ddf7ac": ["Usunięcie za ", ["hours"], " godz."],
+  "3367659b6ad028c7": ["Usunięcie za ", ["days"], " dni"],
   "a338ec1b5745c745": [["count"], "s"],
   "416268289fa2ef0f": [["count"], "m"],
   "87bf9917a9349f91": [["hours"], " godz. ", ["minutes"], " min"],
@@ -12579,6 +12642,40 @@
   "94085cbbb38a0351": "Poszerz panel",
   "d80ba0b64baf79e6": "Zwęż panel",
   "8451b629b604f32b": ["Szerokość: ", ["width"], " pkt"],
+  "6e14361dd681b133": ["Zwolnić ", ["name"], "?"],
+  "6f603b2168fa504b": "Maszyna zostanie usunięta razem z dyskami, a wszystko, co się na niej znajduje, przepadnie. Jeśli agent w którymkolwiek wątku tego projektu nadal jej używa, jego polecenia na niej zakończą się błędem.",
+  "6e7586f328fcf06f": "Zwolnij",
+  "002fa9aeaea0f947": ["Nie udało się zwolnić ", ["name"]],
+  "e0e454ea066773e1": "Wystąpił nieoczekiwany błąd.",
+  "3f36fdba0c8cbd4b": ["Zwolnij ", ["name"]],
+  "d9b51f90e7e88783": "Ten projekt nie ma maszyn.",
+  "09dae0f672b8c60a": [
+    [
+      "count",
+      "plural",
+      {
+        "=1": "Pokaż maszynę",
+        "few": ["Pokaż ", ["count"], " maszyny"],
+        "many": ["Pokaż ", ["count"], " maszyn"],
+        "one": ["Pokaż ", ["count"], " maszynę"],
+        "other": ["Pokaż ", ["count"], " maszyn"]
+      }
+    ]
+  ],
+  "f72aff2007fc2338": "Pokazuje maszyny testowe tego projektu",
+  "be5e641b23e864a8": [
+    [
+      "count",
+      "plural",
+      {
+        "=1": "Jedna maszyna",
+        "few": [["count"], " maszyny"],
+        "many": [["count"], " maszyn"],
+        "one": [["count"], " maszyna"],
+        "other": [["count"], " maszyn"]
+      }
+    ]
+  ],
   "f5e7433b460e2114": "Projekt nie został dodany",
   "3b89afbe41e33667": "Ścieżka folderu",
   "d9d9a3d7a0cf8739": ["PR #", ["number"]],

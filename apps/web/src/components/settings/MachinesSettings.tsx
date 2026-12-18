@@ -7,9 +7,14 @@ import {
   type MachineProfile,
   type UntrackedMachine,
 } from "@t3tools/contracts";
+import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
+import { machineTypeLabel } from "@t3tools/client-runtime/state/machines";
 import { squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
+import { msg, T, useGT, useMessages, Var } from "gt-react";
 import { CheckIcon, CopyIcon, MoreVertical, PlusIcon, TriangleAlertIcon } from "lucide-react";
 import { type ChangeEvent, useState } from "react";
+
+import type { MessageResolver } from "~/i18n/messages";
 
 import { useCopyToClipboard } from "~/hooks/useCopyToClipboard";
 import { machineEnvironment } from "~/state/machines";
@@ -62,12 +67,13 @@ import { settingsScopeEnvironmentLabel } from "./settingsScopeAxis";
 import { useSearchableSetting } from "./settingsSearch";
 import { useScopedSettings, useUpdateScopedSettings } from "./useScopedSettings";
 
-const errorMessage = (error: unknown) =>
-  error instanceof Error ? error.message : "An unexpected error occurred.";
+const errorMessage = (error: unknown, m: MessageResolver) =>
+  thrownErrorMessage(error, m) ?? m(msg("An unexpected error occurred."));
 
 export function MachinesSettings() {
+  const gt = useGT();
   return (
-    <SettingsSection id="machines" title="Machines">
+    <SettingsSection id="machines" title={gt`Machines`}>
       <AgentMachineAccessSetting />
       <MachineProfilesSetting />
       <MachineHostsSetting />
@@ -76,6 +82,7 @@ export function MachinesSettings() {
 }
 
 function AgentMachineAccessSetting() {
+  const gt = useGT();
   const searchableSetting = useSearchableSetting();
   const { scope } = useSettingsScope();
   const settings = useScopedSettings();
@@ -88,13 +95,13 @@ function AgentMachineAccessSetting() {
       settingKeys={["enableAgentMachineAccess"]}
       description={
         projectScope
-          ? "Let agents in this project create test machines from its machine profiles. Applies when the agent session next starts."
-          : "Let agents create test machines from the machine profiles below. Off unless a project turns it on."
+          ? gt`Let agents in this project create test machines from its machine profiles. Applies when the agent session next starts.`
+          : gt`Let agents create test machines from the machine profiles below. Off unless a project turns it on.`
       }
       resetAction={
         settings.enableAgentMachineAccess !== DEFAULT_SERVER_SETTINGS.enableAgentMachineAccess ? (
           <SettingResetButton
-            ariaLabel="Reset agent machine access to default"
+            ariaLabel={gt`Reset agent machine access to default`}
             onClick={() =>
               updateSettings({
                 enableAgentMachineAccess: DEFAULT_SERVER_SETTINGS.enableAgentMachineAccess,
@@ -106,7 +113,7 @@ function AgentMachineAccessSetting() {
       control={
         <ScopedSwitch
           settingKeys={["enableAgentMachineAccess"]}
-          aria-label="Agent machine access"
+          aria-label={gt`Agent machine access`}
           checked={settings.enableAgentMachineAccess}
           onCheckedChange={(enabled) => updateSettings({ enableAgentMachineAccess: enabled })}
         />
@@ -116,6 +123,8 @@ function AgentMachineAccessSetting() {
 }
 
 function MachineProfilesSetting() {
+  const gt = useGT();
+  const m = useMessages();
   const searchableSetting = useSearchableSetting();
   const profiles = useScopedSettings((settings) => settings.machineProfiles);
   const updateSettings = useUpdateScopedSettings();
@@ -126,16 +135,19 @@ function MachineProfilesSetting() {
       {...searchableSetting("machine-profiles")}
       serverScoped
       settingKeys={["machineProfiles"]}
-      description="The kinds of machines agents may create. Machines keep what they were created with."
+      description={gt`The kinds of machines agents may create. Machines keep what they were created with.`}
       control={
         <Button size="sm" variant="outline" onClick={() => setEditing({ original: null })}>
-          <PlusIcon className="size-3.5" /> Add profile
+          <PlusIcon className="size-3.5" />
+          <T>Add profile</T>
         </Button>
       }
     >
       <div className="pt-1 pb-2">
         {profiles.length === 0 ? (
-          <p className="py-2 text-sm text-muted-foreground">No machine profiles.</p>
+          <p className="py-2 text-sm text-muted-foreground">
+            <T>No machine profiles.</T>
+          </p>
         ) : null}
         {profiles.map((profile) => (
           <div
@@ -145,7 +157,7 @@ function MachineProfilesSetting() {
             <div className="min-w-0 flex-1">
               <p className="truncate text-sm font-medium">{profile.name}</p>
               <p className="truncate text-xs text-muted-foreground">
-                {machineProfileSummary(profile)}
+                {machineProfileSummary(profile, m)}
               </p>
             </div>
             <Menu>
@@ -154,19 +166,21 @@ function MachineProfilesSetting() {
                   <Button
                     size="icon-sm"
                     variant="ghost-muted"
-                    aria-label={`${profile.name} options`}
+                    aria-label={gt`${{ name: profile.name }} options`}
                   />
                 }
               >
                 <MoreVertical />
               </MenuTrigger>
               <MenuPopup align="end">
-                <MenuItem onClick={() => setEditing({ original: profile })}>Edit</MenuItem>
+                <MenuItem onClick={() => setEditing({ original: profile })}>
+                  <T>Edit</T>
+                </MenuItem>
                 <MenuItem
                   variant="destructive"
                   onClick={() => save(profiles.filter((entry) => entry.name !== profile.name))}
                 >
-                  Remove
+                  <T>Remove</T>
                 </MenuItem>
               </MenuPopup>
             </Menu>
@@ -217,8 +231,10 @@ function MachineProfileForm({
   const [draft, setDraft] = useState(
     original === null ? NEW_MACHINE_PROFILE_DRAFT : machineProfileDraft(original),
   );
+  const gt = useGT();
+  const m = useMessages();
   const [submitted, setSubmitted] = useState(false);
-  const parsed = parseMachineProfileDraft(draft, otherNames);
+  const parsed = parseMachineProfileDraft(draft, otherNames, m);
   const field = (key: keyof MachineProfileDraft) => (event: ChangeEvent<HTMLInputElement>) => {
     const value = event.target.value;
     setDraft((current) => ({ ...current, [key]: value }));
@@ -234,20 +250,24 @@ function MachineProfileForm({
     >
       <DialogHeader>
         <DialogTitle>
-          {original === null ? "Add machine profile" : `Edit ${original.name}`}
+          {original === null ? gt`Add machine profile` : gt`Edit ${{ name: original.name }}`}
         </DialogTitle>
         <DialogDescription>
-          Agents ask for a profile by name, and machines are named after it: node-1, node-2.
+          <T>Agents ask for a profile by name, and machines are named after it: node-1, node-2.</T>
         </DialogDescription>
       </DialogHeader>
       <DialogPanel>
         <div className="grid grid-cols-2 gap-3 text-sm">
           <label className="block space-y-1.5">
-            <span>Name</span>
+            <span>
+              <T>Name</T>
+            </span>
             <Input autoFocus value={draft.name} onChange={field("name")} placeholder="node" />
           </label>
           <label className="block space-y-1.5">
-            <span>Type</span>
+            <span>
+              <T context="machine type">Type</T>
+            </span>
             <Select
               value={draft.type}
               onValueChange={(type) => {
@@ -260,27 +280,39 @@ function MachineProfileForm({
                 }));
               }}
             >
-              <SelectTrigger aria-label="Type">
+              <SelectTrigger aria-label={gt({ context: "machine type" })`Type`}>
                 <SelectValue>
-                  {draft.type === "virtual-machine" ? "Virtual machine" : "Container"}
+                  {draft.type === "virtual-machine"
+                    ? gt`Virtual machine`
+                    : gt({ context: "machine type" })`Container`}
                 </SelectValue>
               </SelectTrigger>
               <SelectPopup>
-                <SelectItem value="virtual-machine">Virtual machine</SelectItem>
-                <SelectItem value="container">Container</SelectItem>
+                <SelectItem value="virtual-machine">
+                  <T>Virtual machine</T>
+                </SelectItem>
+                <SelectItem value="container">
+                  <T context="machine type">Container</T>
+                </SelectItem>
               </SelectPopup>
             </Select>
           </label>
           <label className="col-span-2 block space-y-1.5">
-            <span>Image</span>
+            <span>
+              <T context="machine image">Image</T>
+            </span>
             <Input value={draft.image} onChange={field("image")} placeholder="ubuntu:24.04" />
           </label>
           <label className="block space-y-1.5">
-            <span>CPUs</span>
+            <span>
+              <T>CPUs</T>
+            </span>
             <Input type="number" min={1} max={128} value={draft.cpus} onChange={field("cpus")} />
           </label>
           <label className="block space-y-1.5">
-            <span>Memory (GiB)</span>
+            <span>
+              <T>Memory (GiB)</T>
+            </span>
             <Input
               type="number"
               min={1}
@@ -291,12 +323,20 @@ function MachineProfileForm({
           </label>
           {draft.type === "virtual-machine" ? (
             <label className="col-span-2 block space-y-1.5">
-              <span>Extra disks (GiB)</span>
-              <Input value={draft.disks} onChange={field("disks")} placeholder="None, or 20, 20" />
+              <span>
+                <T>Extra disks (GiB)</T>
+              </span>
+              <Input
+                value={draft.disks}
+                onChange={field("disks")}
+                placeholder={gt`None, or 20, 20`}
+              />
             </label>
           ) : null}
           <label className="block space-y-1.5">
-            <span>Delete after (hours)</span>
+            <span>
+              <T>Delete after (hours)</T>
+            </span>
             <Input
               type="number"
               min={1}
@@ -306,7 +346,9 @@ function MachineProfileForm({
             />
           </label>
           <label className="block space-y-1.5">
-            <span>LXD profiles</span>
+            <span>
+              <T>LXD profiles</T>
+            </span>
             <Input
               value={draft.lxdProfiles}
               onChange={field("lxdProfiles")}
@@ -321,15 +363,16 @@ function MachineProfileForm({
         ) : null}
       </DialogPanel>
       <DialogFooter>
-        <DialogClose render={<Button variant="outline" />}>Cancel</DialogClose>
-        <Button type="submit">Save</Button>
+        <DialogClose render={<Button variant="outline" />}>
+          <T>Cancel</T>
+        </DialogClose>
+        <Button type="submit">
+          <T>Save</T>
+        </Button>
       </DialogFooter>
     </form>
   );
 }
-
-const MACHINE_HOSTS_DESCRIPTION =
-  "Machines run on LXD servers of yours, in a project T3 Code can't leave.";
 
 function MachineHostsSetting() {
   const { environments } = useSettingsScope();
@@ -338,6 +381,7 @@ function MachineHostsSetting() {
 
 /** One line per environment: each connects its own servers, so none is picked for you. */
 function MachineHostsSummary() {
+  const gt = useGT();
   const searchableSetting = useSearchableSetting();
   const { scope, environments } = useSettingsScope();
   const [connecting, setConnecting] = useState<{
@@ -349,7 +393,7 @@ function MachineHostsSummary() {
       {...searchableSetting("machine-hosts")}
       serverScoped
       settingKeys={["machineHosts"]}
-      description={`${MACHINE_HOSTS_DESCRIPTION} Each environment connects its own.`}
+      description={gt`Machines run on LXD servers of yours, in a project T3 Code can't leave. Each environment connects its own.`}
     >
       <div className="pt-1 pb-2">
         {environments.map((environment) => (
@@ -384,6 +428,8 @@ function MachineHostsSummaryLine({
   projectScope: boolean;
   onConnect: (target: { readonly environmentId: EnvironmentId; readonly label: string }) => void;
 }) {
+  const gt = useGT();
+  const m = useMessages();
   const { selectScope } = useSettingsScope();
   const environmentId =
     environment.connection.phase === "connected" && environment.serverConfig
@@ -397,16 +443,16 @@ function MachineHostsSummaryLine({
       : null,
   );
   const attention =
-    inspection.error ?? (inspection.data ? machineHostsAttention(inspection.data) : null);
+    inspection.error ?? (inspection.data ? machineHostsAttention(inspection.data, m) : null);
   return (
     <div className="flex items-center gap-3 border-t border-border/50 py-2">
       <p className="w-52 shrink-0 truncate text-sm font-medium">{label}</p>
       <div className="flex min-w-0 flex-1 items-center gap-2 text-xs">
         <p className="truncate text-muted-foreground">
           {environmentId === null
-            ? "Not connected"
+            ? gt`Not connected`
             : hosts.length === 0
-              ? "No LXD server"
+              ? gt`No LXD server`
               : hosts.map((host) => `${host.label} · ${host.project}`).join(", ")}
         </p>
         {attention !== null ? (
@@ -423,12 +469,13 @@ function MachineHostsSummaryLine({
           disabled={!canConfigure}
           onClick={() => onConnect({ environmentId, label })}
         >
-          <PlusIcon className="size-3.5" /> Connect server
+          <PlusIcon className="size-3.5" />
+          <T>Connect server</T>
         </Button>
       ) : (
         // Servers belong to the environment, so managing them leaves any selected project.
         <Button size="sm" variant="ghost" onClick={() => selectScope({ machine: environmentId })}>
-          Manage
+          <T>Manage</T>
         </Button>
       )}
     </div>
@@ -436,6 +483,7 @@ function MachineHostsSummaryLine({
 }
 
 function EnvironmentMachineHosts() {
+  const gt = useGT();
   const searchableSetting = useSearchableSetting();
   const { scope, environment } = useSettingsScope();
   const environmentId =
@@ -460,7 +508,7 @@ function EnvironmentMachineHosts() {
       {...searchableSetting("machine-hosts")}
       serverScoped
       settingKeys={["machineHosts"]}
-      description={MACHINE_HOSTS_DESCRIPTION}
+      description={gt`Machines run on LXD servers of yours, in a project T3 Code can't leave.`}
       control={
         <>
           {hosts.length > 0 ? (
@@ -470,7 +518,9 @@ function EnvironmentMachineHosts() {
               disabled={inspection.isPending}
               onClick={inspection.refresh}
             >
-              {inspection.isPending ? "Checking…" : "Check"}
+              {inspection.isPending
+                ? gt`Checking…`
+                : gt({ context: "verb, check the servers" })`Check`}
             </Button>
           ) : null}
           <Button
@@ -479,7 +529,8 @@ function EnvironmentMachineHosts() {
             disabled={environmentId === null || !canConfigure}
             onClick={() => setConnecting(true)}
           >
-            <PlusIcon className="size-3.5" /> Connect server
+            <PlusIcon className="size-3.5" />
+            <T>Connect server</T>
           </Button>
         </>
       }
@@ -487,12 +538,14 @@ function EnvironmentMachineHosts() {
       <div className="pt-1 pb-2">
         {environmentId === null ? (
           <p className="py-2 text-sm text-muted-foreground">
-            Connect the selected environment to manage its LXD servers.
+            <T>Connect the selected environment to manage its LXD servers.</T>
           </p>
         ) : (
           <>
             {hosts.length === 0 ? (
-              <p className="py-2 text-sm text-muted-foreground">No LXD servers.</p>
+              <p className="py-2 text-sm text-muted-foreground">
+                <T>No LXD servers.</T>
+              </p>
             ) : null}
             {hosts.map((host) => (
               <MachineHostRow
@@ -541,6 +594,8 @@ function MachineHostRow({
   inspection: MachineHostInspection | undefined;
   canConfigure: boolean;
 }) {
+  const gt = useGT();
+  const m = useMessages();
   const disconnect = useAtomCommand(machineEnvironment.disconnectHost, { reportFailure: false });
   const [confirming, setConfirming] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -555,14 +610,14 @@ function MachineHostRow({
     if (result._tag === "Failure") {
       toastManager.add({
         type: "error",
-        title: `Could not disconnect ${host.label}`,
-        description: errorMessage(squashAtomCommandFailure(result)),
+        title: gt`Could not disconnect ${{ name: host.label }}`,
+        description: errorMessage(squashAtomCommandFailure(result), m),
       });
     } else if (result.value.manualCommand !== undefined) {
       toastManager.add({
         type: "warning",
-        title: `Remove T3 Code's certificate on ${host.label}`,
-        description: `The server didn't answer. Run this there: ${result.value.manualCommand}`,
+        title: gt`Remove T3 Code's certificate on ${{ name: host.label }}`,
+        description: gt`The server didn't answer. Run this there: ${{ command: result.value.manualCommand }}`,
       });
     }
   };
@@ -572,12 +627,12 @@ function MachineHostRow({
         <div className="flex min-w-0 items-center gap-2">
           <p className="truncate text-sm font-medium">{host.label}</p>
           {problem ? (
-            <TriangleAlertIcon aria-label="Needs attention" className="size-3.5 text-warning" />
+            <TriangleAlertIcon aria-label={gt`Needs attention`} className="size-3.5 text-warning" />
           ) : null}
         </div>
         <p className="truncate text-xs text-muted-foreground">
-          {host.address} · project {host.project}
-          {status ? ` · ${machineHostSummary(status)}` : null}
+          {gt`${{ address: host.address }} · project ${{ project: host.project }}`}
+          {status ? ` · ${machineHostSummary(status, m)}` : null}
         </p>
         {inspection?.error !== undefined ? (
           <p role="status" className="text-xs text-destructive">
@@ -586,19 +641,18 @@ function MachineHostRow({
         ) : null}
         {status !== undefined && !status.versionSupported ? (
           <p role="status" className="text-xs text-warning">
-            No new machines until the server runs LXD 6.9 or later. On a snap install, run snap
-            refresh lxd --channel=6/stable there.
+            <T>
+              No new machines until the server runs LXD 6.9 or later. On a snap install, run snap
+              refresh lxd --channel=6/stable there.
+            </T>
           </p>
         ) : null}
         {fixes.length > 0 ? (
           <div role="status" className="space-y-1.5 text-xs text-warning">
             <p>
-              No new machines until this project keeps them apart from the rest of the network. Run
-              this on the server
               {fixes.some((command) => command.includes("=UPLINK"))
-                ? ", with your OVN uplink network in place of UPLINK"
-                : ""}
-              :
+                ? gt`No new machines until this project keeps them apart from the rest of the network. Run this on the server, with your OVN uplink network in place of UPLINK:`
+                : gt`No new machines until this project keeps them apart from the rest of the network. Run this on the server:`}
             </p>
             <CommandBlock command={fixes.join("\n")} />
           </div>
@@ -611,7 +665,7 @@ function MachineHostRow({
               size="icon-sm"
               variant="ghost-muted"
               disabled={!canConfigure || busy}
-              aria-label={`${host.label} options`}
+              aria-label={gt`${{ name: host.label }} options`}
             />
           }
         >
@@ -619,7 +673,7 @@ function MachineHostRow({
         </MenuTrigger>
         <MenuPopup align="end">
           <MenuItem variant="destructive" onClick={() => setConfirming(true)}>
-            Disconnect
+            <T>Disconnect</T>
           </MenuItem>
         </MenuPopup>
       </Menu>
@@ -631,18 +685,24 @@ function MachineHostRow({
       >
         <AlertDialogPopup>
           <AlertDialogHeader>
-            <AlertDialogTitle>Disconnect {host.label}?</AlertDialogTitle>
+            <AlertDialogTitle>
+              <T>
+                Disconnect <Var>{host.label}</Var>?
+              </T>
+            </AlertDialogTitle>
             <AlertDialogDescription>
-              T3 Code forgets this server and removes its certificate there. Machines on it stay,
-              and can be used or released again once you connect the same server and project.
+              <T>
+                T3 Code forgets this server and removes its certificate there. Machines on it stay,
+                and can be used or released again once you connect the same server and project.
+              </T>
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogClose disabled={busy} render={<Button variant="outline" disabled={busy} />}>
-              Cancel
+              <T>Cancel</T>
             </AlertDialogClose>
             <Button variant="destructive" disabled={busy} onClick={() => void run()}>
-              {busy ? "Disconnecting…" : "Disconnect"}
+              {busy ? gt`Disconnecting…` : gt`Disconnect`}
             </Button>
           </AlertDialogFooter>
         </AlertDialogPopup>
@@ -662,6 +722,8 @@ function UntrackedMachines({
   machines: ReadonlyArray<UntrackedMachine>;
   canConfigure: boolean;
 }) {
+  const gt = useGT();
+  const m = useMessages();
   const remove = useAtomCommand(machineEnvironment.deleteUntracked, { reportFailure: false });
   const [pending, setPending] = useState<UntrackedMachine | null>(null);
   const [busy, setBusy] = useState(false);
@@ -676,17 +738,21 @@ function UntrackedMachines({
     if (result._tag === "Failure") {
       toastManager.add({
         type: "error",
-        title: `Could not delete ${machine.instance}`,
-        description: errorMessage(squashAtomCommandFailure(result)),
+        title: gt`Could not delete ${{ name: machine.instance }}`,
+        description: errorMessage(squashAtomCommandFailure(result), m),
       });
     }
   };
   return (
     <div className="space-y-1 border-t border-border/50 pt-2.5">
-      <p className="text-sm font-medium">Machines without a project</p>
+      <p className="text-sm font-medium">
+        <T>Machines without a project</T>
+      </p>
       <p className="text-xs text-muted-foreground">
-        This environment created them but has lost track of their projects, for example after its
-        data was reset. They're never deleted automatically.
+        <T>
+          This environment created them but has lost track of their projects, for example after its
+          data was reset. They're never deleted automatically.
+        </T>
       </p>
       {machines.map((machine) => (
         <div
@@ -697,7 +763,7 @@ function UntrackedMachines({
             <p className="truncate text-sm">{machine.instance}</p>
             <p className="truncate text-xs text-muted-foreground">
               {hosts.find((host) => host.id === machine.hostId)?.label ?? machine.hostId} ·{" "}
-              {machine.type === "virtual-machine" ? "VM" : "Container"} · {machine.status}
+              {machineTypeLabel(machine.type, m)} · {machine.status}
             </p>
           </div>
           <Button
@@ -706,7 +772,7 @@ function UntrackedMachines({
             disabled={!canConfigure || busy}
             onClick={() => setPending(machine)}
           >
-            Delete
+            <T>Delete</T>
           </Button>
         </div>
       ))}
@@ -718,14 +784,20 @@ function UntrackedMachines({
       >
         <AlertDialogPopup>
           <AlertDialogHeader>
-            <AlertDialogTitle>Delete {pending?.instance}?</AlertDialogTitle>
+            <AlertDialogTitle>
+              <T>
+                Delete <Var>{pending?.instance}</Var>?
+              </T>
+            </AlertDialogTitle>
             <AlertDialogDescription>
-              The machine is deleted from its LXD server with its disks. Anything on it is lost.
+              <T>
+                The machine is deleted from its LXD server with its disks. Anything on it is lost.
+              </T>
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogClose disabled={busy} render={<Button variant="outline" disabled={busy} />}>
-              Cancel
+              <T>Cancel</T>
             </AlertDialogClose>
             <Button
               variant="destructive"
@@ -734,7 +806,7 @@ function UntrackedMachines({
                 if (pending) void run(pending);
               }}
             >
-              {busy ? "Deleting…" : "Delete machine"}
+              {busy ? gt`Deleting…` : gt`Delete machine`}
             </Button>
           </AlertDialogFooter>
         </AlertDialogPopup>
@@ -752,6 +824,8 @@ function ConnectMachineHostDialog({
   environmentLabel: string | undefined;
   onClose: () => void;
 }) {
+  const gt = useGT();
+  const m = useMessages();
   const connect = useAtomCommand(machineEnvironment.connectHost, { reportFailure: false });
   const [token, setToken] = useState("");
   const [label, setLabel] = useState("");
@@ -766,10 +840,10 @@ function ConnectMachineHostDialog({
     });
     setBusy(false);
     if (result._tag === "Failure") {
-      setError(errorMessage(squashAtomCommandFailure(result)));
+      setError(errorMessage(squashAtomCommandFailure(result), m));
       return;
     }
-    toastManager.add({ type: "success", title: `Connected ${result.value.label}` });
+    toastManager.add({ type: "success", title: gt`Connected ${{ name: result.value.label }}` });
     onClose();
   };
   return (
@@ -790,34 +864,42 @@ function ConnectMachineHostDialog({
           <DialogHeader>
             <DialogTitle>
               {environmentLabel
-                ? `Connect an LXD server to ${environmentLabel}`
-                : "Connect an LXD server"}
+                ? gt`Connect an LXD server to ${{ environment: environmentLabel }}`
+                : gt`Connect an LXD server`}
             </DialogTitle>
             <DialogDescription>
-              Paste a trust token for a project on the server. T3 Code's certificate there only
-              reaches that project.
+              <T>
+                Paste a trust token for a project on the server. T3 Code's certificate there only
+                reaches that project.
+              </T>
             </DialogDescription>
           </DialogHeader>
           <DialogPanel>
             <details className="text-sm">
               <summary className="cursor-pointer text-muted-foreground">
-                How do I get a trust token?
+                <T>How do I get a trust token?</T>
               </summary>
               <div className="mt-2 space-y-2 text-xs text-muted-foreground">
                 <p>
-                  On a fresh Ubuntu server, this installs LXD and OVN, makes the project, and prints
-                  a token:
+                  <T>
+                    On a fresh Ubuntu server, this installs LXD and OVN, makes the project, and
+                    prints a token:
+                  </T>
                 </p>
                 <CommandBlock command={MACHINE_HOST_SETUP_COMMAND} />
                 <p>
-                  On a server with LXD 6.9 or later and OVN, run these, with your OVN uplink network
-                  in place of UPLINK and your storage pool in place of local:
+                  <T>
+                    On a server with LXD 6.9 or later and OVN, run these, with your OVN uplink
+                    network in place of UPLINK and your storage pool in place of local:
+                  </T>
                 </p>
                 <CommandBlock command={MACHINE_HOST_EXISTING_LXD_COMMANDS} />
               </div>
             </details>
             <label className="block space-y-1.5 text-sm">
-              <span>Trust token</span>
+              <span>
+                <T>Trust token</T>
+              </span>
               <Textarea
                 autoFocus
                 required
@@ -829,12 +911,14 @@ function ConnectMachineHostDialog({
               />
             </label>
             <label className="block space-y-1.5 text-sm">
-              <span>Name</span>
+              <span>
+                <T>Name</T>
+              </span>
               <Input
                 value={label}
                 disabled={busy}
                 onChange={(event) => setLabel(event.target.value)}
-                placeholder="The server's own name"
+                placeholder={gt`The server's own name`}
               />
             </label>
             {error ? (
@@ -845,10 +929,10 @@ function ConnectMachineHostDialog({
           </DialogPanel>
           <DialogFooter>
             <DialogClose disabled={busy} render={<Button variant="outline" disabled={busy} />}>
-              Cancel
+              <T>Cancel</T>
             </DialogClose>
             <Button type="submit" disabled={busy || !token.trim()}>
-              {busy ? "Connecting…" : "Connect"}
+              {busy ? gt`Connecting…` : gt({ context: "verb, connect the server" })`Connect`}
             </Button>
           </DialogFooter>
         </form>
@@ -858,6 +942,7 @@ function ConnectMachineHostDialog({
 }
 
 function CommandBlock({ command }: { command: string }) {
+  const gt = useGT();
   const { copyToClipboard, isCopied } = useCopyToClipboard();
   return (
     <div className="flex items-start gap-2 rounded-md bg-muted/50 py-1.5 pr-1.5 pl-2.5">
@@ -868,7 +953,7 @@ function CommandBlock({ command }: { command: string }) {
         type="button"
         size="icon-xs"
         variant="ghost-muted"
-        aria-label="Copy command"
+        aria-label={gt`Copy command`}
         onClick={() => copyToClipboard(command)}
       >
         {isCopied ? <CheckIcon /> : <CopyIcon />}

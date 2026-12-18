@@ -1818,6 +1818,26 @@
       }
     ]
   ],
+  "75da000e3faa7c74": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Used test machines ", ["count"], " time"],
+        "other": ["Used test machines ", ["count"], " times"]
+      }
+    ]
+  ],
+  "b66f415012b611ce": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to use test machines ", ["count"], " time"],
+        "other": ["Tried to use test machines ", ["count"], " times"]
+      }
+    ]
+  ],
   "44ffe89f0d8b4186": [
     [
       "count",
@@ -3316,6 +3336,27 @@
       }
     ]
   ],
+  "0ef44734fb0ecfac": "Creating",
+  "7395bafbdb2914b4": "Starting",
+  "0e062eb930a5d790": "Running",
+  "1f9a6e21236953c9": "Stopped",
+  "43fa89b017b725d3": "Releasing",
+  "7d02e96cc6835445": "Failed",
+  "9aeaf3a080f719f5": "Gone from its LXD server",
+  "20921f213d16b5bf": "LXD server not connected",
+  "928f95201e0054c9": "VM",
+  "8db50f0f2e59eca4": "Container",
+  "6a7e58d10cd70607": [
+    ["cpus", "plural", { "one": [["cpus"], " CPU"], "other": [["cpus"], " CPUs"] }]
+  ],
+  "dfcfb8254a3ca182": [["memoryGiB"], " GiB"],
+  "b6fd7830a717c1f1": [
+    ["disks", "plural", { "one": [["disks"], " disk"], "other": [["disks"], " disks"] }]
+  ],
+  "ff2836a460ad6e69": "Deleted soon",
+  "533adb747d586507": ["Deleted in ", ["minutes"], "m"],
+  "4142f5ded6ddf7ac": ["Deleted in ", ["hours"], "h"],
+  "3367659b6ad028c7": ["Deleted in ", ["days"], "d"],
   "a338ec1b5745c745": [["count"], "s"],
   "416268289fa2ef0f": [["count"], "m"],
   "87bf9917a9349f91": [["hours"], "h ", ["minutes"], "m"],
@@ -10662,6 +10703,19 @@
   "70821a606b7a7b4f": "Stop entire workflow",
   "14172f88d51d8511": "Failed",
   "2a61b633ec5035a5": "No agents yet",
+  "8445f6ceb61f9ac1": ["Copied the ssh command for ", ["name"]],
+  "002fa9aeaea0f947": ["Could not release ", ["name"]],
+  "ca4c9a2f87404e30": "Machines",
+  "9715ff38209b54b2": "Machine settings",
+  "4fee15b70c8e4822": [["image"], " on ", ["server"]],
+  "59f06461f5c780b7": "Made in this thread",
+  "3732109d471d2991": "Made in another thread of this project",
+  "902826458b303688": ["Open a terminal on ", ["name"]],
+  "180d16a443a7a3b8": ["Copy the ssh command for ", ["name"]],
+  "3f36fdba0c8cbd4b": ["Release ", ["name"]],
+  "4b8d0046f2d9fc80": "Releasing…",
+  "6e7586f328fcf06f": "Release",
+  "8ea2896e4af83455": "Machine settings",
   "46a1f59b084a6fbe": "Starting",
   "9d5919ee08628e3e": "Running",
   "e5a415ec6e6134ad": "Queued",
@@ -11128,6 +11182,10 @@
   "8a26eab2f53bfc4e": "Path",
   "dc60a55261658ce6": "Setup",
   "23b8c1f7de1c0d65": "Open terminal",
+  "0c08b07ea94182bc": "Copy ssh command",
+  "fca616ad9533c17e": "Release",
+  "a77b1a65b33887df": ["Release ", { "i": 1, "v": "v" }, "?"],
+  "26820762c493d989": "The machine is deleted with its disks, and anything on it is lost. If an agent in any of this project's threads is still using it, its commands there fail.",
   "d493907255bf9f03": "Work locally",
   "ca5397d714dca11e": [["name"], ", zoomable image"],
   "a94e7cc3467cdfec": "Click to zoom in or return to fit. Pinch or Ctrl+scroll to zoom, scroll or drag to pan. Use Enter to toggle zoom, plus or minus to zoom, and 0 to fit.",
@@ -11223,6 +11281,7 @@
   "bc3eb65b3b8e1dd9": "Lineage",
   "ae019410a77801db": "Agent tasks",
   "8adb8d5bf0dd8021": "Machine load",
+  "941d243ae377ee02": "Machines",
   "65ffeb57c792abf4": "Lineage and side chats",
   "be81ceabbb653b72": ["Editing ", ["label"]],
   "0f8f5455c3cd666f": ["Created ", ["label"]],
@@ -17560,6 +17619,22 @@
   "e23483a27292247a": "T3 Code will restart and start running a server on this computer again.",
   "ad4c0dc7cb149010": "Restart and turn off",
   "6cf55bab5d92fa90": "Restart and turn on",
+  "b1153650f27e2ea9": "Let agents in this project create test machines from its machine profiles. Applies when the agent session next starts.",
+  "e407e5aec7747d42": "Let agents create test machines from the machine profiles below. Off unless a project turns it on.",
+  "93cdbddbb9db3a2b": "Reset agent machine access to default",
+  "5cc16e86ba072aee": "Agent machine access",
+  "b173c9ef32e82aa7": "The kinds of machines agents may create. Machines keep what they were created with.",
+  "5e76e83c3d46b362": "Add machine profile",
+  "cb98236c65381545": "Type",
+  "561eeda553e15009": "Virtual machine",
+  "2863ad0abfe88bcf": "None, or 20, 20",
+  "fbd493d89e4d606b": "Machines run on LXD servers of yours, in a project T3 Code can't leave. Each environment connects its own.",
+  "dab5ad3cd6721e9e": "No LXD server",
+  "63fcc7edc57af9e0": "Machines run on LXD servers of yours, in a project T3 Code can't leave.",
+  "c5720bf6bd9fd9c2": "Check",
+  "c67d3539ef95f234": ["Could not disconnect ", ["name"]],
+  "ba3ab537b1187c88": ["Remove T3 Code's certificate on ", ["name"]],
+  "871366940394f9da": ["The server didn't answer. Run this there: ", ["command"]],
   "46d479d1b152442f": ["Saved ", ["server"]],
   "d4a54e392cc7b9aa": ["Added ", ["server"]],
   "f59c4eab59b5c8dd": "Add an MCP server",
@@ -20036,6 +20111,40 @@
   "9672487a555c8e95": "Cleanup",
   "412ef0a0a8c7d228": "Turn on a cleanup rule to use this.",
   "78b926809086135f": "Deleting…",
+  "d4d2c6287695af13": "Delete machine",
+  "45083be9b5ac873c": ["Connected ", ["name"]],
+  "a26685578d1154be": ["Connect an LXD server to ", ["environment"]],
+  "532b09ff327b814b": "Connect an LXD server",
+  "d21d94c6f48c265b": "The server's own name",
+  "81ab1985fb4e191a": "Connect",
+  "c940fd442d36f7a1": "No machine profiles.",
+  "c55ba0f22a8bd9be": "Agents ask for a profile by name, and machines are named after it: node-1, node-2.",
+  "76b4045aec9efe18": "Type",
+  "14fea4e85661f774": "Virtual machine",
+  "2167f0b9014ecb42": "Container",
+  "4e2dd94fe8f30b2c": "Image",
+  "843ed70ae6d82ae9": "CPUs",
+  "5e9fd2b8aad27958": "Memory (GiB)",
+  "70b307677aeae872": "Extra disks (GiB)",
+  "1f5c7d032c15850f": "Delete after (hours)",
+  "a1ffd51a0ebec91e": "LXD profiles",
+  "9bd6acbe645687eb": "Connect server",
+  "9f90d63bcad3e2a7": "Manage",
+  "563e58e9bcb6e055": "Connect the selected environment to manage its LXD servers.",
+  "8165ff11f387c22a": "No LXD servers.",
+  "0291a215909c336f": "No new machines until the server runs LXD 6.9 or later. On a snap install, run snap refresh lxd --channel=6/stable there.",
+  "d5fc1a05b5569b26": ["Disconnect ", { "i": 1, "v": "v" }, "?"],
+  "bb23f0bf91439b69": "T3 Code forgets this server and removes its certificate there. Machines on it stay, and can be used or released again once you connect the same server and project.",
+  "268d09349fff1e12": "Machines without a project",
+  "be801a1a188b4274": "This environment created them but has lost track of their projects, for example after its data was reset. They're never deleted automatically.",
+  "aba29e77e52bca46": "Delete",
+  "5c46a49040e096a0": ["Delete ", { "i": 1, "v": "v" }, "?"],
+  "63484f49fad93d72": "The machine is deleted from its LXD server with its disks. Anything on it is lost.",
+  "bebb97920ad926eb": "Paste a trust token for a project on the server. T3 Code's certificate there only reaches that project.",
+  "e0fc36f2e780c225": "How do I get a trust token?",
+  "ab76cc2d8212636a": "On a fresh Ubuntu server, this installs LXD and OVN, makes the project, and prints a token:",
+  "2c46eee1d957c6f4": "On a server with LXD 6.9 or later and OVN, run these, with your OVN uplink network in place of UPLINK and your storage pool in place of local:",
+  "22f31361f1c0a0ff": "Trust token",
   "13d078f8b571281a": "Delete now",
   "658e08b27c9e0eeb": "Last run",
   "4b2f52e1b5de48cb": "Update the selected environments to use storage cleanup, or choose a machine that supports it.",
@@ -20853,6 +20962,33 @@
     ["idleMinutes"],
     " idle min"
   ],
+  "3b7027dc566b7968": "Name the profile with lowercase letters, digits and hyphens, starting with a letter.",
+  "68e7a7ce53b3ba24": ["There's a profile called ", ["name"], " already."],
+  "ab93952c335aba39": "Use an image from ubuntu: or ubuntu-daily:, like ubuntu:24.04, or the alias of an image on the LXD server.",
+  "b8b687e6823f7586": "List extra disks as sizes in GiB, like 20, 20.",
+  "960d418a0024177e": "Only virtual machines can have extra disks.",
+  "968246dc590f255f": "Use 1 to 128 CPUs, 1 to 1024 GiB of memory, at most 16 extra disks, and a lifetime of 1 to 720 hours.",
+  "bf89f0a3c9bad3e8": [
+    ["disks", "plural", { "one": [["disks"], " extra disk"], "other": [["disks"], " extra disks"] }]
+  ],
+  "65f38ccaaf3a2f5e": ["deleted after ", ["hours"], "h"],
+  "e6056774c067ca97": [
+    ["failing", "plural", { "=1": "Needs attention", "other": [["failing"], " need attention"] }]
+  ],
+  "1663035b1ae0744b": [
+    [
+      "untracked",
+      "plural",
+      {
+        "one": [["untracked"], " machine without a project"],
+        "other": [["untracked"], " machines without a project"]
+      }
+    ]
+  ],
+  "fa3cfec0e54a66f5": "VMs and containers",
+  "9362d83a916c6f01": "containers only, no /dev/kvm",
+  "18d8d2b05d3ddd85": "VMs only",
+  "4da9f7c0636c97ce": "no instance types",
   "d0e96f3fe761fab8": "Custom API endpoint",
   "8666717172688da8": "Checking provider status",
   "e855a298a345f695": "Waiting for the server to report installation and authentication details.",
@@ -20862,6 +20998,12 @@
   "08edaeb8f59af541": ["Not authenticated · ", ["method"]],
   "95ed222ecd6d69b3": "Installed · Sign-in not checked",
   "969c6dfdfacd5f51": "Needs attention",
+  "530199a3be4db92d": [["address"], " · project ", ["project"]],
+  "8f27382c710c59b9": "No new machines until this project keeps them apart from the rest of the network. Run this on the server, with your OVN uplink network in place of UPLINK:",
+  "0a1c766f7d0e0cef": "No new machines until this project keeps them apart from the rest of the network. Run this on the server:",
+  "66e97c4ae088374e": "Disconnecting…",
+  "c692c133fd042255": "Disconnect",
+  "71a0325b1f894a27": ["Could not delete ", ["name"]],
   "847d799e8022d258": "The provider is installed, but the server could not fully verify it.",
   "93195db6f63012c0": "Unavailable",
   "0beaafddbbdc15ea": "The provider failed its startup checks.",
@@ -21098,6 +21240,11 @@
   "d619bbb1d51bb16b": "Use devices",
   "3b5beae9541e613b": "device hub simulator emulator ios android install start version",
   "1b2f5a8deec6762f": "simulator support xcode android studio sdk avd runtime",
+  "d64c6c4d9b8a84e6": "lxd test machines virtual machines vm containers ssh agents create sandbox",
+  "93173294025cbd83": "Machine profiles",
+  "1f7afdd6ab044faa": "lxd test machines vm container image ubuntu cpus memory disks lifetime",
+  "b1f6336802164fd2": "LXD servers",
+  "6ac0ac3ce99a21c3": "test machines lxd ovn trust token connect disconnect untracked",
   "57f4ae0cbcf14d19": "Browser profiles",
   "dde823a184dc8596": "Default browser profile",
   "a271d28a9b70a68d": "preview size width height device desktop mobile rotate",

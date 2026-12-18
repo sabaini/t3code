@@ -1848,6 +1848,26 @@
       }
     ]
   ],
+  "75da000e3faa7c74": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Usó máquinas de prueba ", ["count"], " vez"],
+        "other": ["Usó máquinas de prueba ", ["count"], " veces"]
+      }
+    ]
+  ],
+  "b66f415012b611ce": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Intentó usar máquinas de prueba ", ["count"], " vez"],
+        "other": ["Intentó usar máquinas de prueba ", ["count"], " veces"]
+      }
+    ]
+  ],
   "44ffe89f0d8b4186": [
     [
       "count",
@@ -3397,6 +3417,27 @@
       }
     ]
   ],
+  "0ef44734fb0ecfac": "Creando",
+  "7395bafbdb2914b4": "Iniciando",
+  "0e062eb930a5d790": "En ejecución",
+  "1f9a6e21236953c9": "Detenida",
+  "43fa89b017b725d3": "Liberando",
+  "7d02e96cc6835445": "Falló",
+  "9aeaf3a080f719f5": "Ya no está en su servidor LXD",
+  "20921f213d16b5bf": "Servidor LXD no conectado",
+  "928f95201e0054c9": "VM",
+  "8db50f0f2e59eca4": "Contenedor",
+  "6a7e58d10cd70607": [
+    ["cpus", "plural", { "one": [["cpus"], " CPU"], "other": [["cpus"], " CPU"] }]
+  ],
+  "dfcfb8254a3ca182": [["memoryGiB"], " GiB"],
+  "b6fd7830a717c1f1": [
+    ["disks", "plural", { "one": [["disks"], " disco"], "other": [["disks"], " discos"] }]
+  ],
+  "ff2836a460ad6e69": "Se eliminará pronto",
+  "533adb747d586507": ["Se eliminará en ", ["minutes"], " min"],
+  "4142f5ded6ddf7ac": ["Se eliminará en ", ["hours"], " h"],
+  "3367659b6ad028c7": ["Se eliminará en ", ["days"], " d"],
   "a338ec1b5745c745": [["count"], " s"],
   "416268289fa2ef0f": [["count"], " min"],
   "87bf9917a9349f91": [["hours"], " h ", ["minutes"], " min"],
@@ -10819,6 +10860,19 @@
   "70821a606b7a7b4f": "Detener todo el flujo de trabajo",
   "14172f88d51d8511": "Falló",
   "2a61b633ec5035a5": "Aún no hay agentes",
+  "8445f6ceb61f9ac1": ["Se copió el comando ssh de ", ["name"]],
+  "002fa9aeaea0f947": ["No se pudo liberar ", ["name"]],
+  "ca4c9a2f87404e30": "Máquinas",
+  "9715ff38209b54b2": "Ajustes de máquinas",
+  "4fee15b70c8e4822": [["image"], " en ", ["server"]],
+  "59f06461f5c780b7": "Creada en este hilo",
+  "3732109d471d2991": "Creada en otro hilo de este proyecto",
+  "902826458b303688": ["Abrir una terminal en ", ["name"]],
+  "180d16a443a7a3b8": ["Copiar el comando ssh de ", ["name"]],
+  "3f36fdba0c8cbd4b": ["Liberar ", ["name"]],
+  "4b8d0046f2d9fc80": "Liberando…",
+  "6e7586f328fcf06f": "Liberar",
+  "8ea2896e4af83455": "Ajustes de máquinas",
   "46a1f59b084a6fbe": "Iniciando",
   "9d5919ee08628e3e": "En ejecución",
   "e5a415ec6e6134ad": "En cola",
@@ -11289,6 +11343,10 @@
   "8a26eab2f53bfc4e": "Ruta",
   "dc60a55261658ce6": "Configuración",
   "23b8c1f7de1c0d65": "Abrir terminal",
+  "0c08b07ea94182bc": "Copiar comando ssh",
+  "fca616ad9533c17e": "Liberar",
+  "a77b1a65b33887df": ["¿Liberar ", { "i": 1, "v": "v" }, "?"],
+  "26820762c493d989": "La máquina se elimina con sus discos y se pierde todo lo que contiene. Si un agente de cualquier hilo de este proyecto todavía la usa, sus comandos allí fallarán.",
   "d493907255bf9f03": "Trabajar en local",
   "ca5397d714dca11e": [["name"], ", imagen ampliable"],
   "a94e7cc3467cdfec": "Haz clic para acercar o volver a ajustar. Pellizca o usa Ctrl+desplazamiento para hacer zoom; desplázate o arrastra para moverte. Usa Enter para alternar el zoom, más o menos para hacer zoom y 0 para ajustar.",
@@ -11384,6 +11442,7 @@
   "bc3eb65b3b8e1dd9": "Linaje",
   "ae019410a77801db": "Tareas del agente",
   "8adb8d5bf0dd8021": "Carga del equipo",
+  "941d243ae377ee02": "Máquinas",
   "65ffeb57c792abf4": "Linaje y chats laterales",
   "be81ceabbb653b72": ["Editando ", ["label"]],
   "0f8f5455c3cd666f": ["Se creó ", ["label"]],
@@ -17771,6 +17830,22 @@
   "e23483a27292247a": "T3 Code se reiniciará y volverá a ejecutar un servidor en este equipo.",
   "ad4c0dc7cb149010": "Reiniciar y desactivar",
   "6cf55bab5d92fa90": "Reiniciar y activar",
+  "b1153650f27e2ea9": "Permite que los agentes de este proyecto creen máquinas de prueba a partir de sus perfiles de máquina. Se aplica la próxima vez que se inicie la sesión del agente.",
+  "e407e5aec7747d42": "Permite que los agentes creen máquinas de prueba a partir de los perfiles de máquina de abajo. Desactivado salvo que un proyecto lo active.",
+  "93cdbddbb9db3a2b": "Restablecer el acceso de los agentes a máquinas",
+  "5cc16e86ba072aee": "Acceso de los agentes a máquinas",
+  "b173c9ef32e82aa7": "Los tipos de máquinas que pueden crear los agentes. Las máquinas conservan la configuración con la que se crearon.",
+  "5e76e83c3d46b362": "Añadir perfil de máquina",
+  "cb98236c65381545": "Tipo",
+  "561eeda553e15009": "Máquina virtual",
+  "2863ad0abfe88bcf": "Ninguno, o 20, 20",
+  "fbd493d89e4d606b": "Las máquinas se ejecutan en tus propios servidores LXD, en un proyecto del que T3 Code no puede salir. Cada entorno conecta los suyos.",
+  "dab5ad3cd6721e9e": "Ningún servidor LXD",
+  "63fcc7edc57af9e0": "Las máquinas se ejecutan en tus propios servidores LXD, en un proyecto del que T3 Code no puede salir.",
+  "c5720bf6bd9fd9c2": "Comprobar",
+  "c67d3539ef95f234": ["No se pudo desconectar ", ["name"]],
+  "ba3ab537b1187c88": ["Quita el certificado de T3 Code en ", ["name"]],
+  "871366940394f9da": ["El servidor no respondió. Ejecuta esto allí: ", ["command"]],
   "46d479d1b152442f": [["server"], " guardado"],
   "d4a54e392cc7b9aa": [["server"], " añadido"],
   "f59c4eab59b5c8dd": "Añadir un servidor MCP",
@@ -20263,6 +20338,40 @@
   "9672487a555c8e95": "Limpieza",
   "412ef0a0a8c7d228": "Activa una regla de limpieza para usar esto.",
   "78b926809086135f": "Eliminando…",
+  "d4d2c6287695af13": "Eliminar máquina",
+  "45083be9b5ac873c": ["Se conectó ", ["name"]],
+  "a26685578d1154be": ["Conectar un servidor LXD a ", ["environment"]],
+  "532b09ff327b814b": "Conectar un servidor LXD",
+  "d21d94c6f48c265b": "El nombre propio del servidor",
+  "81ab1985fb4e191a": "Conectar",
+  "c940fd442d36f7a1": "No hay perfiles de máquina.",
+  "c55ba0f22a8bd9be": "Los agentes piden un perfil por su nombre, y las máquinas se llaman como él: node-1, node-2.",
+  "76b4045aec9efe18": "Tipo",
+  "14fea4e85661f774": "Máquina virtual",
+  "2167f0b9014ecb42": "Contenedor",
+  "4e2dd94fe8f30b2c": "Imagen",
+  "843ed70ae6d82ae9": "CPU",
+  "5e9fd2b8aad27958": "Memoria (GiB)",
+  "70b307677aeae872": "Discos adicionales (GiB)",
+  "1f5c7d032c15850f": "Eliminar tras (horas)",
+  "a1ffd51a0ebec91e": "Perfiles de LXD",
+  "9bd6acbe645687eb": "Conectar servidor",
+  "9f90d63bcad3e2a7": "Gestionar",
+  "563e58e9bcb6e055": "Conecta el entorno seleccionado para gestionar sus servidores LXD.",
+  "8165ff11f387c22a": "No hay servidores LXD.",
+  "0291a215909c336f": "No habrá máquinas nuevas hasta que el servidor ejecute LXD 6.9 o posterior. Si lo instalaste con snap, ejecuta allí snap refresh lxd --channel=6/stable.",
+  "d5fc1a05b5569b26": ["¿Desconectar ", { "i": 1, "v": "v" }, "?"],
+  "bb23f0bf91439b69": "T3 Code olvida este servidor y quita su certificado en él. Las máquinas que hay en él se mantienen y se pueden volver a usar o liberar cuando conectes el mismo servidor y proyecto.",
+  "268d09349fff1e12": "Máquinas sin proyecto",
+  "be801a1a188b4274": "Este entorno las creó, pero perdió el rastro de sus proyectos, por ejemplo tras restablecer sus datos. Nunca se eliminan automáticamente.",
+  "aba29e77e52bca46": "Eliminar",
+  "5c46a49040e096a0": ["¿Eliminar ", { "i": 1, "v": "v" }, "?"],
+  "63484f49fad93d72": "La máquina se elimina de su servidor LXD junto con sus discos. Se perderá todo lo que contenga.",
+  "bebb97920ad926eb": "Pega un token de confianza de un proyecto del servidor. El certificado de T3 Code allí solo tiene acceso a ese proyecto.",
+  "e0fc36f2e780c225": "¿Cómo obtengo un token de confianza?",
+  "ab76cc2d8212636a": "En un servidor Ubuntu recién instalado, esto instala LXD y OVN, crea el proyecto e imprime un token:",
+  "2c46eee1d957c6f4": "En un servidor con LXD 6.9 o posterior y OVN, ejecuta esto, con tu red de enlace ascendente de OVN en lugar de UPLINK y tu pool de almacenamiento en lugar de local:",
+  "22f31361f1c0a0ff": "Token de confianza",
   "13d078f8b571281a": "Eliminar ahora",
   "658e08b27c9e0eeb": "Última ejecución",
   "4b2f52e1b5de48cb": "Actualiza los entornos seleccionados para usar la limpieza de almacenamiento, o elige una máquina que la admita.",
@@ -21102,6 +21211,45 @@
     ["idleMinutes"],
     " min de inactividad"
   ],
+  "3b7027dc566b7968": "Ponle al perfil un nombre con minúsculas, dígitos y guiones que empiece por una letra.",
+  "68e7a7ce53b3ba24": ["Ya existe un perfil llamado ", ["name"], "."],
+  "ab93952c335aba39": "Usa una imagen de ubuntu: o ubuntu-daily:, como ubuntu:24.04, o el alias de una imagen del servidor LXD.",
+  "b8b687e6823f7586": "Indica los discos adicionales como tamaños en GiB, como 20, 20.",
+  "960d418a0024177e": "Solo las máquinas virtuales pueden tener discos adicionales.",
+  "968246dc590f255f": "Usa de 1 a 128 CPU, de 1 a 1024 GiB de memoria, como máximo 16 discos adicionales y una vida útil de 1 a 720 horas.",
+  "bf89f0a3c9bad3e8": [
+    [
+      "disks",
+      "plural",
+      { "one": [["disks"], " disco adicional"], "other": [["disks"], " discos adicionales"] }
+    ]
+  ],
+  "65f38ccaaf3a2f5e": ["se elimina tras ", ["hours"], " h"],
+  "e6056774c067ca97": [
+    [
+      "failing",
+      "plural",
+      {
+        "=1": "Requiere atención",
+        "one": [["failing"], " requiere atención"],
+        "other": [["failing"], " requieren atención"]
+      }
+    ]
+  ],
+  "1663035b1ae0744b": [
+    [
+      "untracked",
+      "plural",
+      {
+        "one": [["untracked"], " máquina sin proyecto"],
+        "other": [["untracked"], " máquinas sin proyecto"]
+      }
+    ]
+  ],
+  "fa3cfec0e54a66f5": "VM y contenedores",
+  "9362d83a916c6f01": "solo contenedores, sin /dev/kvm",
+  "18d8d2b05d3ddd85": "solo VM",
+  "4da9f7c0636c97ce": "ningún tipo de instancia",
   "d0e96f3fe761fab8": "Endpoint de API personalizado",
   "8666717172688da8": "Comprobando el estado del proveedor",
   "e855a298a345f695": "Esperando a que el servidor informe de los detalles de instalación y autenticación.",
@@ -21111,6 +21259,12 @@
   "08edaeb8f59af541": ["No autenticado · ", ["method"]],
   "95ed222ecd6d69b3": "Instalado · Inicio de sesión sin comprobar",
   "969c6dfdfacd5f51": "Requiere atención",
+  "530199a3be4db92d": [["address"], " · proyecto ", ["project"]],
+  "8f27382c710c59b9": "No habrá máquinas nuevas hasta que este proyecto las aísle del resto de la red. Ejecuta esto en el servidor, con tu red de enlace ascendente de OVN en lugar de UPLINK:",
+  "0a1c766f7d0e0cef": "No habrá máquinas nuevas hasta que este proyecto las aísle del resto de la red. Ejecuta esto en el servidor:",
+  "66e97c4ae088374e": "Desconectando…",
+  "c692c133fd042255": "Desconectar",
+  "71a0325b1f894a27": ["No se pudo eliminar ", ["name"]],
   "847d799e8022d258": "El proveedor está instalado, pero el servidor no pudo verificarlo por completo.",
   "93195db6f63012c0": "No disponible",
   "0beaafddbbdc15ea": "El proveedor no superó sus comprobaciones de inicio.",
@@ -21347,6 +21501,11 @@
   "d619bbb1d51bb16b": "Usar dispositivos",
   "3b5beae9541e613b": "hub de dispositivos simulador emulador ios android instalar iniciar versión",
   "1b2f5a8deec6762f": "simulador compatibilidad xcode android studio sdk avd runtime",
+  "d64c6c4d9b8a84e6": "lxd máquinas de prueba máquinas virtuales vm contenedores ssh agentes crear sandbox test machines",
+  "93173294025cbd83": "Perfiles de máquina",
+  "1f7afdd6ab044faa": "lxd máquinas de prueba vm contenedor imagen ubuntu cpu memoria discos vida útil image memory disks lifetime",
+  "b1f6336802164fd2": "Servidores LXD",
+  "6ac0ac3ce99a21c3": "máquinas de prueba lxd ovn token de confianza conectar desconectar sin proyecto test machines trust connect disconnect untracked",
   "57f4ae0cbcf14d19": "Perfiles del navegador",
   "dde823a184dc8596": "Perfil predeterminado del navegador",
   "a271d28a9b70a68d": "vista previa tamaño ancho alto dispositivo escritorio móvil girar",
