@@ -1,4 +1,4 @@
-// @effect-diagnostics nodeBuiltinImport:off - A fake LXD needs a real TLS server.
+// oxlint-disable effecttsgo/node-builtin-import -- A fake LXD needs a real TLS server.
 import * as NodeChildProcess from "node:child_process";
 import * as NodeFS from "node:fs";
 import * as NodeHttps from "node:https";

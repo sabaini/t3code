@@ -1,4 +1,4 @@
-// @effect-diagnostics nodeBuiltinImport:off globalDate:off globalDateInEffect:off globalConsole:off globalConsoleInEffect:off - Manual verifier: prints timings and raw ssh output for a person watching it.
+// oxlint-disable effecttsgo/node-builtin-import, effecttsgo/global-date, effecttsgo/global-date-in-effect, effecttsgo/global-console, effecttsgo/global-console-in-effect -- Manual verifier: prints timings and raw ssh output for a person watching it.
 /**
  * Manual smoke test against a real LXD server; never runs in CI.
  *   lxc config trust add --name t3-smoke --restricted --projects <project> --quiet > token

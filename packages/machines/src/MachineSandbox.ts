@@ -1,5 +1,4 @@
-// @effect-diagnostics nodeBuiltinImport:off - Synchronous hashing for LXD names; Effect's Crypto is effectful.
-// @effect-diagnostics preferSchemaOverJson:off - JSON string literals quote values safely in generated YAML.
+// oxlint-disable effecttsgo/node-builtin-import -- Synchronous hashing for LXD names; Effect's Crypto is effectful.
 import * as NodeCrypto from "node:crypto";
 
 import type { MachineProfile } from "@t3tools/contracts";

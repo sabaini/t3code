@@ -219,24 +219,25 @@ function makeLayer(input: {
   readonly seed?: ReadonlyArray<MachineLeaseStore.MachineLease>;
 }) {
   const harness: Harness = { hosts: new Map(input.hosts), deletedProjects: new Set() };
-  const hostsLayer = Layer.succeed(
+  const hostsLayer = Layer.effect(
     MachineHosts.MachineHosts,
-    MachineHosts.MachineHosts.of({
-      connect: () => Effect.die("unused"),
-      disconnect: () => Effect.die("unused"),
-      status: () =>
-        Effect.succeed({
-          serverName: "fake",
-          version: "6.10.0",
-          versionSupported: true,
-          instanceTypes: ["container", "virtual-machine"],
-          sandbox: { uplink: "uplink0", missing: [], unsafe: [] },
-        }),
-      connected: Effect.sync(() =>
-        [...harness.hosts].map(([id, fake]) => ({ host: hostConfig(id), lxd: fake.lxd })),
-      ),
-    }),
-  );
+    Effect.map(MachineHosts.MachineHosts, (real) =>
+      MachineHosts.MachineHosts.of({
+        ...real,
+        status: () =>
+          Effect.succeed({
+            serverName: "fake",
+            version: "6.10.0",
+            versionSupported: true,
+            instanceTypes: ["container", "virtual-machine"],
+            sandbox: { uplink: "uplink0", missing: [], unsafe: [] },
+          }),
+        connected: Effect.sync(() =>
+          [...harness.hosts].map(([id, fake]) => ({ host: hostConfig(id), lxd: fake.lxd })),
+        ),
+      }),
+    ),
+  ).pipe(Layer.provide(MachineHosts.layer));
   const platformLayer = Layer.effect(
     MachinePlatform,
     Effect.gen(function* () {
@@ -273,7 +274,7 @@ function makeLayer(input: {
   const layer = MachineService.layer.pipe(
     Layer.provide(seedLayer),
     Layer.provideMerge(storeLayer),
-    Layer.provide(Layer.mergeAll(hostsLayer, platformLayer)),
+    Layer.provide(hostsLayer.pipe(Layer.provideMerge(platformLayer))),
     Layer.provideMerge(NodeServices.layer),
   );
   return { harness, layer };

@@ -1,4 +1,4 @@
-// @effect-diagnostics nodeBuiltinImport:off globalDate:off globalDateInEffect:off globalFetch:off globalConsole:off globalConsoleInEffect:off globalTimers:off preferSchemaOverJson:off globalJsonInEffect:off - Manual live verifier: prints a timeline for a person watching it.
+// oxlint-disable effecttsgo/node-builtin-import, effecttsgo/global-date, effecttsgo/global-date-in-effect, effecttsgo/global-fetch, effecttsgo/global-console, effecttsgo/global-timers, effecttsgo/global-json-in-effect -- Manual live verifier: prints a timeline for a person watching it.
 /**
  * Manual end-to-end run against a real LXD server and real (paid) agents; never runs in CI.
  *   lxc config trust add --name t3-e2e --restricted --projects <project> --quiet > token

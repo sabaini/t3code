@@ -1,4 +1,4 @@
-// @effect-diagnostics-next-line nodeBuiltinImport:off -- The shell itself checks how it splits a quoted path.
+// oxlint-disable-next-line effecttsgo/node-builtin-import -- The shell itself checks how it splits a quoted path.
 import * as NodeChildProcess from "node:child_process";
 import * as NodeNet from "node:net";
 

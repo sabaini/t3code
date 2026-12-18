@@ -1,4 +1,4 @@
-// @effect-diagnostics nodeBuiltinImport:off - the fixture is a raw HTTPS server with openssl-made certificates.
+// oxlint-disable effecttsgo/node-builtin-import -- The fixture is a raw HTTPS server with openssl-made certificates.
 import * as NodeChildProcess from "node:child_process";
 import * as NodeFS from "node:fs";
 import * as NodeHttp2 from "node:http2";

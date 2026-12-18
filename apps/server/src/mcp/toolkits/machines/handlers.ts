@@ -89,6 +89,7 @@ function machineNext(
 const requireMachineAccess = McpInvocationContext.requireThreadMcpCapability("machines").pipe(
   Effect.mapError(
     () =>
+      // oxlint-disable-next-line t3code/require-error-cause -- tool failure is encoded to the agent; this instruction replaces the capability denial
       new MachineToolError({
         reason:
           "Agent machine access is off for this project. Ask the user to turn on Agent machine access in Settings → Devices → Machines, for this project or all of them.",

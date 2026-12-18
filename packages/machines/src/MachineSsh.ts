@@ -1,4 +1,3 @@
-// @effect-diagnostics nodeBuiltinImport:off - Unix socket servers have no Effect API.
 import * as NodeNet from "node:net";
 
 import * as NodeStream from "@effect/platform-node/NodeStream";

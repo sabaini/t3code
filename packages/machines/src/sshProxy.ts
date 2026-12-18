@@ -1,4 +1,3 @@
-// @effect-diagnostics nodeBuiltinImport:off - Runs before the Effect graph loads, like the other bin.ts fast paths.
 import * as NodeNet from "node:net";
 
 /**

@@ -1,4 +1,4 @@
-// @effect-diagnostics nodeBuiltinImport:off - X.509 parsing and raw TLS sockets have no Effect API.
+// oxlint-disable effecttsgo/node-builtin-import -- X.509 parsing and raw TLS sockets have no Effect API.
 import * as NodeCrypto from "node:crypto";
 import * as NodeModule from "node:module";
 import * as NodeTls from "node:tls";

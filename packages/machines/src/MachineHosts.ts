@@ -1,4 +1,4 @@
-// @effect-diagnostics nodeBuiltinImport:off - Synchronous hashing for a stable host id; Effect's Crypto is effectful.
+// oxlint-disable effecttsgo/node-builtin-import -- Synchronous hashing for a stable host id; Effect's Crypto is effectful.
 import * as NodeCrypto from "node:crypto";
 
 import { type MachineHostConfig, ServerSettingsError } from "@t3tools/contracts";

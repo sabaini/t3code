@@ -1,4 +1,4 @@
-// @effect-diagnostics nodeBuiltinImport:off - Synchronous hashing and the temp directory for path names; Effect's Crypto is effectful.
+// oxlint-disable effecttsgo/node-builtin-import -- Synchronous hashing and the temp directory for path names; Effect's Crypto is effectful.
 import * as NodeCrypto from "node:crypto";
 import type * as NodeNet from "node:net";
 import * as NodeOS from "node:os";

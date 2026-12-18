@@ -12,9 +12,13 @@ import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import { McpSchema, McpServer } from "effect/ai";
 
+import * as MachineHosts from "@t3tools/machines/MachineHosts";
+import * as MachineLeaseStore from "@t3tools/machines/MachineLeaseStore";
 import * as MachineService from "@t3tools/machines/MachineService";
+import * as McpToolkitSupport from "../../testkit/McpToolkitSupport.ts";
+import * as ServerMachinePlatform from "../machines/ServerMachinePlatform.ts";
 import * as ThreadManagement from "../orchestration-v2/ThreadManagementService.ts";
-import * as ProviderRegistry from "../provider/ProviderRegistry.ts";
+import * as ProviderRegistryMock from "../provider/testUtils/providerRegistryMock.ts";
 import * as McpHttpServer from "./McpHttpServer.ts";
 import * as McpInvocationContext from "./McpInvocationContext.ts";
 import { liveThreadShell } from "./McpToolAccess.testkit.ts";
@@ -87,34 +91,54 @@ function harness(input: {
   readonly acquire?: MachineService.MachineService["Service"]["acquire"];
 }) {
   const released: Array<string> = [];
+  const layerThreads = Layer.effect(
+    ThreadManagement.ThreadManagementService,
+    Effect.map(ThreadManagement.ThreadManagementService, (real) =>
+      ThreadManagement.ThreadManagementService.of({
+        ...real,
+        getThreadShell: (id) =>
+          Effect.succeed(liveThreadShell(id, { runtimeMode: input.runtimeMode })),
+      }),
+    ),
+  );
+  // The real service has no LXD server to reach, so the calls the tools make answer from here.
+  const layerMachines = Layer.effect(
+    MachineService.MachineService,
+    Effect.map(MachineService.MachineService, (real) =>
+      MachineService.MachineService.of({
+        ...real,
+        acquire:
+          input.acquire ??
+          ((request) => Effect.succeed(machine(request.name ?? `${request.profile}-1`, "ready"))),
+        wait: (request) =>
+          Effect.succeed(
+            request.name === "db"
+              ? machine("db", "ready", ThreadId.make("thread-other"))
+              : machine(request.name, "starting"),
+          ),
+        list: () => Effect.succeed([machine("vm-1", "ready"), machine("db", "stopped")]),
+        release: (request) =>
+          Effect.sync(() => void released.push(`${request.projectId}/${request.name}`)),
+        sshConfigPath: () => SSH_CONFIG,
+      }),
+    ),
+  ).pipe(
+    Layer.provide(
+      MachineService.layer.pipe(
+        Layer.provide(MachineHosts.layer),
+        Layer.provide(Layer.mergeAll(MachineLeaseStore.layer, ServerMachinePlatform.layer)),
+      ),
+    ),
+  );
   const layer = McpHttpServer.layerMachineToolkit.pipe(
     Layer.provideMerge(McpHttpServer.layerInProcessMcpServer),
-    Layer.provide(
-      Layer.mergeAll(
-        Layer.mock(ThreadManagement.ThreadManagementService)({
-          getThreadShell: (id) =>
-            Effect.succeed(liveThreadShell(id, { runtimeMode: input.runtimeMode })),
-        }),
-        Layer.mock(ProviderRegistry.ProviderRegistry)({
-          getProviders: Effect.succeed([provider(input.driver ?? "codex")]),
-        }),
-        Layer.mock(MachineService.MachineService)({
-          acquire:
-            input.acquire ??
-            ((request) => Effect.succeed(machine(request.name ?? `${request.profile}-1`, "ready"))),
-          wait: (request) =>
-            Effect.succeed(
-              request.name === "db"
-                ? machine("db", "ready", ThreadId.make("thread-other"))
-                : machine(request.name, "starting"),
-            ),
-          list: () => Effect.succeed([machine("vm-1", "ready"), machine("db", "stopped")]),
-          profiles: () => Effect.succeed([]),
-          release: (request) =>
-            Effect.sync(() => void released.push(`${request.projectId}/${request.name}`)),
-          sshConfigPath: () => SSH_CONFIG,
-        }),
-      ),
+    Layer.provideMerge(Layer.mergeAll(layerThreads, layerMachines)),
+    Layer.provideMerge(
+      McpToolkitSupport.makeMcpTestBaseLayer({
+        prefix: "t3-mcp-machine-toolkit-test-",
+        name: "mcp-machine-toolkit",
+        providerRegistry: ProviderRegistryMock.layer([provider(input.driver ?? "codex")]),
+      }),
     ),
   );
   const call = (
